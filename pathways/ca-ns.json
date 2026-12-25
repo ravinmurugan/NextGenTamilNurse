@@ -1,0 +1,36 @@
+{
+  "id": "ca-ns", "name": "Nova Scotia, Canada", "profession": "RN",
+  "regulator": "Nova Scotia Nursing and Midwifery Regulator (NSNMR)",
+  "lastChecked": "2026-12-25", "reviewedBy": null,
+  "sources": {
+    "changes": "https://www.nsnmr.ca/explore-nsnmr/news-and-media/news/2026/new-registration-and-licensing-changes-effective-december-2026",
+    "qa": "https://www.nsnmr.ca/sites/default/files/documents/Registration/QA-IENLicensurePathwayDec.1.pdf",
+    "currency": "https://www.nsnmr.ca/registration-licensing/licensure-requirements-nurses/currency-practice",
+    "english": "https://www.nsnmr.ca/registration-licensing/licensure-requirements-nurses/english-language-proficiency-registration-requirement"
+  },
+  "validFrom": "2026-12-01",
+  "routes": [
+    { "id": "canadian-licensed", "name": "Already licensed in another province", "source": "qa",
+      "when": { "fact": "licensedInCanada", "is": true }, "steps": ["work-authorization", "apply"] },
+    { "id": "us-direct", "name": "US-educated RN, direct application", "source": "qa",
+      "when": { "all": [ { "fact": "educationCountry", "is": "US" }, { "fact": "practisingIn", "in": ["US"] } ] },
+      "steps": ["work-authorization", "english", "currency", "apply", "exam"] },
+    { "id": "designated-job-offer", "name": "Designated country with a Nova Scotia job offer", "source": "qa",
+      "to": "2027-05-04",
+      "when": { "all": [ { "fact": "practisingIn", "in": ["PH", "IN", "NG", "GB", "AU", "NZ"] }, { "fact": "nsJobOffer", "is": true } ] },
+      "steps": ["work-authorization", "english", "currency", "apply", "exam"] },
+    { "id": "standard", "name": "Standard international route", "source": "changes",
+      "opens": "2027-05-04",
+      "steps": ["work-authorization", "transition-education", "nnas", "english", "currency", "apply", "exam"] }
+  ],
+  "steps": {
+    "work-authorization": { "title": "Get legal authorization to live and work in Canada as a nurse", "beforeApplying": true, "source": "changes", "doneWhen": { "fact": "canadaWorkAuthorization", "is": true } },
+    "transition-education": { "title": "Complete pre-licensure Transition to Practice education", "beforeApplying": true, "source": "changes", "doneWhen": { "fact": "transitionEducationDone", "is": true } },
+    "nnas": { "title": "Get an NNAS Advisory Report", "beforeApplying": true, "source": "changes", "doneWhen": { "fact": "nnasReport", "is": true } },
+    "english": { "title": "Prove English proficiency (test, recent licence, recent English program, or employer form)", "beforeApplying": false, "source": "english", "doneWhen": { "fact": "englishProof", "is": true } },
+    "currency": { "title": "Show current practice", "beforeApplying": false, "source": "currency",
+      "doneWhen": { "any": [ { "fact": "yearsSinceLastPractice", "max": 3 }, { "fact": "hoursLast5Years", "min": 320 }, { "fact": "yearsSinceNursingProgram", "max": 5 } ] } },
+    "apply": { "title": "Apply to NSNMR yourself", "beforeApplying": false, "source": "changes" },
+    "exam": { "title": "Pass the registration exam (NCLEX-RN)", "beforeApplying": false, "source": "qa", "doneWhen": { "fact": "nclexRnPassed", "is": true } }
+  }
+}

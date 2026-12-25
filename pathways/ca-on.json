@@ -1,0 +1,27 @@
+{
+  "id": "ca-on", "name": "Ontario, Canada", "profession": "RN",
+  "regulator": "College of Nurses of Ontario (CNO)",
+  "lastChecked": "2026-12-25", "reviewedBy": null,
+  "sources": {
+    "guide": "https://www.cno.org/become-a-nurse/registration-guides/outside-canada",
+    "practice": "https://www.cno.org/become-a-nurse/registration-requirements/evidence-of-practice"
+  },
+  "validFrom": "2025-04-01",
+  "routes": [
+    { "id": "international", "name": "Educated outside Canada", "source": "guide",
+      "when": { "all": [ { "fact": "licensedInCanada", "is": false }, { "fact": "educationCountry", "not": "CA" } ] },
+      "steps": ["credential-assessment", "apply", "work-authorization", "practice", "language", "exam", "transition", "jurisprudence", "record-check"] }
+  ],
+  "steps": {
+    "credential-assessment": { "title": "Get an education credential assessment from a CNO-approved provider", "beforeApplying": true, "source": "guide", "doneWhen": { "fact": "onCredentialAssessment", "is": true } },
+    "apply": { "title": "Apply to CNO yourself and pay the fee (you then have 2 years to finish)", "beforeApplying": false, "source": "guide" },
+    "work-authorization": { "title": "Give proof of authorization to practise (any time during the application)", "beforeApplying": false, "source": "guide", "doneWhen": { "fact": "canadaWorkAuthorization", "is": true } },
+    "practice": { "title": "Show nursing practice or a nursing program in the last 3 years", "beforeApplying": false, "source": "practice",
+      "doneWhen": { "any": [ { "fact": "yearsSinceLastPractice", "max": 3 }, { "fact": "yearsSinceNursingProgram", "max": 3 } ] } },
+    "language": { "title": "Prove English or French proficiency", "beforeApplying": false, "source": "guide", "doneWhen": { "any": [ { "fact": "englishProof", "is": true }, { "fact": "frenchProof", "is": true } ] } },
+    "exam": { "title": "Pass the registration exam (NCLEX-RN)", "beforeApplying": false, "source": "guide", "doneWhen": { "fact": "nclexRnPassed", "is": true } },
+    "transition": { "title": "Meet the transition to practice requirement", "beforeApplying": false, "source": "guide", "doneWhen": { "fact": "transitionEducationDone", "is": true } },
+    "jurisprudence": { "title": "Pass the jurisprudence exam", "beforeApplying": false, "source": "guide", "doneWhen": { "fact": "onJurisprudencePassed", "is": true } },
+    "record-check": { "title": "Get a police criminal record check (valid 6 months, so leave it late)", "beforeApplying": false, "source": "guide" }
+  }
+}
