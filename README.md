@@ -9,6 +9,7 @@ NCLEX practice and a licensing guide for Tamil and South Indian nurses. English 
 - `monitor/` checks the official pages for changes. Run: `node monitor/check.js`
 - `questions/` [question format](docs/QUESTION-FORMAT.md), builder and checks. The questions themselves stay out of this public repository
 - `review/` page where nurses check each draft question
+- `.claude/agents/clinical-reviewer.md` AI second check for high-risk questions. It never counts as a nurse
 - `demo/` NCLEX quiz demo
 - `social/` post images. Build: `node social/build.js`
 - `docs/` [plan](docs/ARCHITECTURE.md), [monthly check](docs/KEEPING-CURRENT.md), [weekly prompt for Muse](docs/MUSE-WEEKLY.md)

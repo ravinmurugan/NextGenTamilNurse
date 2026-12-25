@@ -2,11 +2,13 @@
 const CATS={moc:['Management of care',15,21],saf:['Safety and infection prevention and control',10,16],hpm:['Health promotion and maintenance',6,12],psy:['Psychosocial integrity',6,12],bcc:['Basic care and comfort',6,12],pha:['Pharmacological and parenteral therapies',13,19],ror:['Reduction of risk potential',9,15],adp:['Physiological adaptation',11,17]};
 const STEPS=['recognize-cues','analyze-cues','prioritize-hypotheses','generate-solutions','take-action','evaluate-outcomes'];
 const STATUS=['draft','clinical','language','approved','retired'];
-// A review counts only for the version it was made on.
+// A review counts only for the version it was made on. A high-risk question needs a nurse plus
+// either a second nurse or a clean AI check. The AI check never replaces the first nurse.
 function canApprove(q){
   const ok=(q.reviews.clinical||[]).filter(r=>r.version===q.version&&r.decision==='ok'),t=q.reviews.tanglish;
-  const people=new Set(ok.map(r=>r.by));
-  return !(q.reviews.clinical||[]).some(r=>r.version===q.version&&r.decision==='change')&&people.size>=(q.highRisk?2:1)&&!!t&&t.version===q.version&&t.decision==='ok'&&!!q.originality.confirmedBy&&!q.toConfirm;
+  const people=new Set(ok.map(r=>r.by)),ai=q.aiCheck?.version===q.version?q.aiCheck.verdict:null;
+  if(ai&&ai!=='pass')return false;
+  return !(q.reviews.clinical||[]).some(r=>r.version===q.version&&r.decision==='change')&&people.size>=(q.highRisk&&!ai?2:1)&&!!t&&t.version===q.version&&t.decision==='ok'&&!!q.originality.confirmedBy&&!q.toConfirm;
 }
 function validate(items){
   const e=[],seen=new Set();

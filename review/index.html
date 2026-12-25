@@ -38,7 +38,7 @@ textarea{width:100%;min-height:84px;font-size:16px;background:var(--bg);border:1
 </style></head><body>
 <header><div class="in"><h1>NCLEX question review</h1><p>AI-written drafts. None can be used until nurses pass them. Answer each question first, then check the key, the reasons, the Tanglish and the sources.</p><div id="bar"><i></i></div><span id="prog">Loading questions…</span></div></header>
 <main class="in"><aside><p id="note" hidden></p>
-<label class="f" for="filter">Show<select id="filter"><option value="todo">Still to review by me</option><option value="all">All questions</option><option value="two">Needs two nurses</option><option value="change">Change requested</option><option value="ready">Ready to approve</option></select></label>
+<label class="f" for="filter">Show<select id="filter"><option value="todo">Still to review by me</option><option value="all">All questions</option><option value="two">High risk</option><option value="change">Change requested</option><option value="unsure">AI check is unsure</option><option value="ready">Ready to approve</option></select></label>
 <label class="f" for="cat">Topic<select id="cat"><option value="">All topics</option></select></label><ul id="list"></ul></aside>
 <article id="q" tabindex="-1"></article></main>
 <script>{
@@ -49,10 +49,12 @@ let Q=[],cur=null,W={},R={},names={},me=null,db=null,known=false,saving=false,ti
 const w=id=>W[id]??={pick:[],open:false,secs:0,clinical:'',tanglish:'',original:'',note:''};
 const mine=q=>{const r=me&&R[me]?.items?.[q.id];return r&&r.version===q.version?r:null};
 const all=q=>Object.entries(R).map(([by,d])=>({by,...(d.items?.[q.id]||{})})).filter(r=>r.version===q.version);
+const aiOf=q=>q.aiCheck?.version===q.version?q.aiCheck:null;
 function state(q){const a=all(q);if(a.some(r=>[r.clinical,r.tanglish].includes('change')||r.original==='no'))return'change';
-  const need=q.highRisk?2:1,n=a.filter(r=>r.clinical==='ok').length;
-  return n>=need&&a.some(r=>r.tanglish==='ok')&&a.some(r=>r.original==='yes')&&!q.toConfirm?'ready':n+' of '+need}
-const LAB={change:'Change',ready:'Ready'};
+  const ai=aiOf(q);if(ai&&ai.verdict!=='pass')return ai.verdict==='change'?'change':'unsure';
+  const need=q.highRisk?2:1,n=a.filter(r=>r.clinical==='ok').length,enough=n>=need||n>0&&ai;
+  return enough&&a.some(r=>r.tanglish==='ok')&&a.some(r=>r.original==='yes')&&!q.toConfirm?'ready':n?'Nurse passed':'To review'}
+const LAB={change:'Change',ready:'Ready',unsure:'You decide'};
 function shown(){const f=$('filter').value,c=$('cat').value;return Q.filter(q=>(!c||q.category===c)&&(f==='all'||f==='todo'&&(!mine(q)||q.id===cur)||f==='two'&&q.highRisk||f===state(q)))}
 function side(){
   const L=shown();$('list').innerHTML=L.map(q=>`<li><button data-id="${esc(q.id)}" aria-current="${q.id===cur}">${esc(q.title)}<span>${esc(LAB[state(q)]||state(q))}</span></button></li>`).join('')||'<li style="padding:14px">Nothing here.</li>';
@@ -60,12 +62,13 @@ function side(){
   $('prog').textContent=`You have reviewed ${m.length} of ${Q.length}. ${Q.filter(q=>state(q)==='ready').length} ready to approve.`+(mid?` Your middle review time is ${mid<90?mid+' seconds':(mid/60).toFixed(1)+' minutes'}.`:'');
   $('bar').firstChild.style.width=100*m.length/(Q.length||1)+'%';
 }
+const aiBox=q=>{const a=aiOf(q);if(!a)return'';return`<h3>AI second check</h3><p><b>${({pass:'No problems found.',change:'Needs a change.',unsure:'Not settled. You decide.'})[a.verdict]}</b> ${esc(a.summary)}</p>${(a.findings||[]).map(f=>`<p class="warn"><b>${esc(f.where)}:</b> ${esc(f.problem)}${f.fix?`<br><b>Suggested fix:</b> ${esc(f.fix)}`:''}</p><br>`).join('')}<p class="meta">This is an AI check, not a nurse’s review. It can miss things.</p>`};
 const radio=(n,leg,o,v)=>`<fieldset><legend>${leg}</legend>${o.map(([k,t])=>`<label class="ch"><input type="radio" name="${n}" id="${n}-${k}" value="${k}" ${v===k?'checked':''}>${t}</label>`).join('')}</fieldset>`;
 function draw(focus){
   const q=Q.find(x=>x.id===cur);if(!q){$('q').innerHTML='<h2>Choose a question from the list.</h2>';return}
   const d=w(q.id),r=q.rationale,sata=q.type==='sata',key=q.options.filter(o=>o.correct).map(o=>o.id).join(', ');
   const same=d.pick.slice().sort().join(', ')===key,others=all(q).filter(x=>x.by!==me);
-  $('q').innerHTML=`<p class="meta">${esc(q.id)}, version ${q.version}. ${esc(CATS[q.category])}. ${q.highRisk?'High risk: needs two different nurses.':'Needs one nurse.'}</p>
+  $('q').innerHTML=`<p class="meta">${esc(q.id)}, version ${q.version}. ${esc(CATS[q.category])}. ${q.highRisk?'High risk: needs a nurse and a second check.':'Needs one nurse.'}</p>
 <h2>${esc(q.stem)}</h2>${q.words.length?`<p class="meta">Word help: ${q.words.map(x=>`<b>${esc(x.word)}</b> means ${esc(x.plain)}`).join('; ')}.</p><br>`:''}
 <div id="opts">${q.options.map(o=>{const p=d.pick.includes(o.id);return`<button class="opt ${d.open?(o.correct?'good':p?'bad':''):''}" data-o="${o.id}" aria-pressed="${p}" ${d.open?'disabled':''}><b>${o.id}</b><span>${esc(o.text)}${d.open?`<small><strong>${o.correct?'Correct.':'Not correct.'}</strong> ${esc(o.why)}</small>`:''}</span></button>`}).join('')}</div>
 ${d.open?`<p class="warn">${d.pick.length?(same?'Your answer matches the key.':`You chose ${esc(d.pick.slice().sort().join(', '))}. The key is ${key}. If your answer could also be right, ask for a change.`):`The key is ${key}.`}</p>
@@ -73,7 +76,7 @@ ${d.open?`<p class="warn">${d.pick.length?(same?'Your answer matches the key.':`
 <div class="tl"><b>Tanglish help</b><br>${esc(r.tanglish)}</div>
 <h3>Sources to open</h3><ul class="src">${q.sources.map(s=>`<li><a href="${/^https:\/\//.test(s.url)?esc(s.url):'#'}" target="_blank" rel="noopener">${esc(s.title)}</a>, ${esc(s.publisher)}</li>`).join('')}</ul><p class="meta">Checked ${esc(q.sources[0].checked)} through search summaries only, so open the link before you pass it.</p>
 ${q.toConfirm?`<p class="warn"><b>Not settled yet:</b> ${esc(q.toConfirm)}</p>`:''}
-${others.length?`<h3>Other reviewers</h3>${others.map(x=>`<p>${esc(names[x.by]||'Another reviewer')}: clinical ${x.clinical==='ok'?'passed':'needs a change'}, Tanglish ${({ok:'passed',change:'needs a change'})[x.tanglish]||'not checked'}. ${esc(x.note)}</p>`).join('')}`:''}
+${aiBox(q)}${others.length?`<h3>Other reviewers</h3>${others.map(x=>`<p>${esc(names[x.by]||'Another reviewer')}: clinical ${x.clinical==='ok'?'passed':'needs a change'}, Tanglish ${({ok:'passed',change:'needs a change'})[x.tanglish]||'not checked'}. ${esc(x.note)}</p>`).join('')}`:''}
 <form id="form">${radio('clinical','Is the clinical content safe and correct?',[['ok','Yes, pass'],['change','Needs a change']],d.clinical)}${radio('tanglish','Is the Tanglish natural and correct?',[['ok','Yes, pass'],['change','Needs a change'],['skip','I can’t judge this']],d.tanglish)}${radio('original','Do you recognise this from a question bank or an exam?',[['yes','No, it is new to me'],['no','Yes, I recognise it']],d.original)}
 <label class="f" for="text">What should change? (needed if you ask for a change)<textarea id="text">${esc(d.note)}</textarea></label>
 <button class="go" id="save">${mine(q)?'Update my review':'Save review'}</button> <span id="msg" role="status"></span></form>`

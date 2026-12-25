@@ -15,6 +15,13 @@ test('high risk needs two different nurses',()=>{
   assert.equal(canApprove(q({highRisk:true})),false);
   assert.equal(canApprove(q({highRisk:true,reviews:c(['n1',2,'ok'],['n1',2,'ok'])})),false);
   assert.equal(canApprove(q({highRisk:true,reviews:c(['n1',2,'ok'],['n2',2,'ok'])})),true)});
+test('a clean AI check can stand in for the second nurse, never the first',()=>{
+  const ai={version:2,verdict:'pass'};
+  assert.equal(canApprove(q({highRisk:true,aiCheck:ai})),true);
+  assert.equal(canApprove(q({highRisk:true,aiCheck:ai,reviews:c()})),false);
+  assert.equal(canApprove(q({highRisk:true,aiCheck:{...ai,version:1}})),false)});
+test('an AI check that is not clean blocks approval, even with two nurses',()=>{for(const verdict of['change','unsure'])
+  assert.equal(canApprove(q({highRisk:true,aiCheck:{version:2,verdict},reviews:c(['n1',2,'ok'],['n2',2,'ok'])})),false)});
 test('a review of an older version does not count',()=>assert.equal(canApprove(q({reviews:c(['n1',1,'ok'])})),false));
 test('an open change request, an unconfirmed point or missing originality blocks approval',()=>{
   assert.equal(canApprove(q({reviews:c(['n1',2,'ok'],['n2',2,'change'])})),false);
