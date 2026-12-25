@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NCLEX question review</title>
+<meta name="claude:search" content="A private review desk for draft NCLEX practice questions. A nurse answers each question before seeing the key, reads the reasons, Tanglish help and sources, then passes it or asks for a change. Red header, question list on the left and one question at a time on the right.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0710);--ink:light-dark(#2a0613,#ffeef2);--soft:light-dark(#6d3a4a,#dcaab8);--line:light-dark(#e3c3cc,#5b2636);--red:light-dark(#b00f3c,#8c0a2e);--gold:#f2b01e;--panel:light-dark(#fff1f4,#321019);--good:light-dark(#0b6b3a,#6fdc9f);--bad:light-dark(#a3140f,#ff9d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Anek Tamil",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding:20px max(16px,3vw)}
+header{background:var(--red);color:#fff}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:66ch}#bar{height:10px;background:#ffffff40;border-radius:5px;margin:16px 0 6px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--gold)}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+select{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px}
+label.f{display:block;font-weight:600;margin-bottom:10px}
+#list{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto;border:1.5px solid var(--line);border-radius:10px}
+#list button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 12px;display:flex;gap:10px;justify-content:space-between}
+#list button[aria-current=true]{background:var(--panel);font-weight:700}#list span{color:var(--soft);font-size:14px;flex:none}
+h2{font-size:clamp(20px,2.6vw,25px);line-height:1.35;font-weight:600;margin:8px 0 16px}h3{font-size:19px;margin:24px 0 6px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:none;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt small{display:block;font-size:15px;color:var(--soft)}.opt.good{border-color:var(--good)}.opt.good b,.good strong{color:var(--good)}.opt.bad{border-color:var(--bad)}.opt:disabled{cursor:default;color:inherit}
+.go{background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 22px;font-weight:700}.go:disabled{opacity:.5;cursor:default}
+.plain{background:none;border:1.5px solid var(--ink);border-radius:10px;padding:8px 18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}
+dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:0;max-width:68ch}
+.tl{border-top:3px solid var(--gold);margin-top:18px;padding-top:12px}.warn,#note{background:var(--panel);border-radius:10px;padding:12px 14px}
+.meta{color:var(--soft);font-size:15px;margin:0}ul.src{padding-left:20px;margin:0}a{color:inherit}
+form{background:var(--panel);border-radius:14px;padding:18px;margin-top:26px}fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0}
+.ch{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:18px}input[type=radio]{width:20px;height:20px;accent-color:var(--red)}
+textarea{width:100%;min-height:84px;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px}
+[hidden]{display:none!important}
+@media(min-width:900px){main{grid-template-columns:310px minmax(0,1fr);gap:36px}aside{position:sticky;top:12px;align-self:start}#list{max-height:calc(100vh - 210px)}}
+</style></head><body>
+<header><div class="in"><h1>NCLEX question review</h1><p>AI-written drafts. None can be used until nurses pass them. Answer each question first, then check the key, the reasons, the Tanglish and the sources.</p><div id="bar"><i></i></div><span id="prog">Loading questions…</span></div></header>
+<main class="in"><aside><p id="note" hidden></p>
+<label class="f" for="filter">Show<select id="filter"><option value="todo">Still to review by me</option><option value="all">All questions</option><option value="two">Needs two nurses</option><option value="change">Change requested</option><option value="ready">Ready to approve</option></select></label>
+<label class="f" for="cat">Topic<select id="cat"><option value="">All topics</option></select></label><ul id="list"></ul></aside>
+<article id="q" tabindex="-1"></article></main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CATS={moc:'Management of care',saf:'Safety and infection control',hpm:'Health promotion',psy:'Psychosocial',bcc:'Basic care and comfort',pha:'Medications and IV therapy',ror:'Reduction of risk',adp:'Physiological adaptation'};
+let Q=[],cur=null,W={},R={},names={},me=null,db=null,known=false,saving=false,tick=Date.now();
+// W: unsaved work by question. R: saved reviews by reviewer, then question.
+const w=id=>W[id]??={pick:[],open:false,secs:0,clinical:'',tanglish:'',original:'',note:''};
+const mine=q=>{const r=me&&R[me]?.items?.[q.id];return r&&r.version===q.version?r:null};
+const all=q=>Object.entries(R).map(([by,d])=>({by,...(d.items?.[q.id]||{})})).filter(r=>r.version===q.version);
+function state(q){const a=all(q);if(a.some(r=>[r.clinical,r.tanglish].includes('change')||r.original==='no'))return'change';
+  const need=q.highRisk?2:1,n=a.filter(r=>r.clinical==='ok').length;
+  return n>=need&&a.some(r=>r.tanglish==='ok')&&a.some(r=>r.original==='yes')&&!q.toConfirm?'ready':n+' of '+need}
+const LAB={change:'Change',ready:'Ready'};
+function shown(){const f=$('filter').value,c=$('cat').value;return Q.filter(q=>(!c||q.category===c)&&(f==='all'||f==='todo'&&(!mine(q)||q.id===cur)||f==='two'&&q.highRisk||f===state(q)))}
+function side(){
+  const L=shown();$('list').innerHTML=L.map(q=>`<li><button data-id="${esc(q.id)}" aria-current="${q.id===cur}">${esc(q.title)}<span>${esc(LAB[state(q)]||state(q))}</span></button></li>`).join('')||'<li style="padding:14px">Nothing here.</li>';
+  const m=Q.filter(mine),t=m.map(q=>mine(q).secs).filter(s=>s>0).sort((a,b)=>a-b),mid=t.length?t[t.length>>1]:0;
+  $('prog').textContent=`You have reviewed ${m.length} of ${Q.length}. ${Q.filter(q=>state(q)==='ready').length} ready to approve.`+(mid?` Your middle review time is ${mid<90?mid+' seconds':(mid/60).toFixed(1)+' minutes'}.`:'');
+  $('bar').firstChild.style.width=100*m.length/(Q.length||1)+'%';
+}
+const radio=(n,leg,o,v)=>`<fieldset><legend>${leg}</legend>${o.map(([k,t])=>`<label class="ch"><input type="radio" name="${n}" id="${n}-${k}" value="${k}" ${v===k?'checked':''}>${t}</label>`).join('')}</fieldset>`;
+function draw(focus){
+  const q=Q.find(x=>x.id===cur);if(!q){$('q').innerHTML='<h2>Choose a question from the list.</h2>';return}
+  const d=w(q.id),r=q.rationale,sata=q.type==='sata',key=q.options.filter(o=>o.correct).map(o=>o.id).join(', ');
+  const same=d.pick.slice().sort().join(', ')===key,others=all(q).filter(x=>x.by!==me);
+  $('q').innerHTML=`<p class="meta">${esc(q.id)}, version ${q.version}. ${esc(CATS[q.category])}. ${q.highRisk?'High risk: needs two different nurses.':'Needs one nurse.'}</p>
+<h2>${esc(q.stem)}</h2>${q.words.length?`<p class="meta">Word help: ${q.words.map(x=>`<b>${esc(x.word)}</b> means ${esc(x.plain)}`).join('; ')}.</p><br>`:''}
+<div id="opts">${q.options.map(o=>{const p=d.pick.includes(o.id);return`<button class="opt ${d.open?(o.correct?'good':p?'bad':''):''}" data-o="${o.id}" aria-pressed="${p}" ${d.open?'disabled':''}><b>${o.id}</b><span>${esc(o.text)}${d.open?`<small><strong>${o.correct?'Correct.':'Not correct.'}</strong> ${esc(o.why)}</small>`:''}</span></button>`}).join('')}</div>
+${d.open?`<p class="warn">${d.pick.length?(same?'Your answer matches the key.':`You chose ${esc(d.pick.slice().sort().join(', '))}. The key is ${key}. If your answer could also be right, ask for a change.`):`The key is ${key}.`}</p>
+<dl><dt>Key cue</dt><dd>${esc(r.cue)}</dd><dt>Rule</dt><dd>${esc(r.rule)}</dd><dt>What would change the answer</dt><dd>${esc(r.changes)}</dd><dt>Remember</dt><dd>${esc(r.memory)}</dd>${r.canadaUs?`<dt>Canada and USA</dt><dd>${esc(r.canadaUs)}</dd>`:''}<dt>Mistake this question looks for</dt><dd>${esc(q.misconception)}</dd></dl>
+<div class="tl"><b>Tanglish help</b><br>${esc(r.tanglish)}</div>
+<h3>Sources to open</h3><ul class="src">${q.sources.map(s=>`<li><a href="${/^https:\/\//.test(s.url)?esc(s.url):'#'}" target="_blank" rel="noopener">${esc(s.title)}</a>, ${esc(s.publisher)}</li>`).join('')}</ul><p class="meta">Checked ${esc(q.sources[0].checked)} through search summaries only, so open the link before you pass it.</p>
+${q.toConfirm?`<p class="warn"><b>Not settled yet:</b> ${esc(q.toConfirm)}</p>`:''}
+${others.length?`<h3>Other reviewers</h3>${others.map(x=>`<p>${esc(names[x.by]||'Another reviewer')}: clinical ${x.clinical==='ok'?'passed':'needs a change'}, Tanglish ${({ok:'passed',change:'needs a change'})[x.tanglish]||'not checked'}. ${esc(x.note)}</p>`).join('')}`:''}
+<form id="form">${radio('clinical','Is the clinical content safe and correct?',[['ok','Yes, pass'],['change','Needs a change']],d.clinical)}${radio('tanglish','Is the Tanglish natural and correct?',[['ok','Yes, pass'],['change','Needs a change'],['skip','I can’t judge this']],d.tanglish)}${radio('original','Do you recognise this from a question bank or an exam?',[['yes','No, it is new to me'],['no','Yes, I recognise it']],d.original)}
+<label class="f" for="text">What should change? (needed if you ask for a change)<textarea id="text">${esc(d.note)}</textarea></label>
+<button class="go" id="save">${mine(q)?'Update my review':'Save review'}</button> <span id="msg" role="status"></span></form>`
+:`<div class="row"><button class="go" id="check" ${d.pick.length?'':'disabled'}>Check my answer</button><button class="plain" id="skip">Show the key</button></div>`}
+<div class="row"><button class="plain" id="prev">Previous</button><button class="plain" id="next">Next</button></div>`;
+  if(focus){$('q').focus({preventScroll:true});$('q').scrollIntoView({block:'start'})}
+}
+function time(){const n=Date.now();if(cur&&!document.hidden)w(cur).secs+=Math.min(60,(n-tick)/1000);tick=n}
+setInterval(time,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick=Date.now()});
+function go(id){time();cur=id;const q=Q.find(x=>x.id===id),r=q&&mine(q);if(r&&!W[id])W[id]={pick:r.pick||[],open:true,secs:r.secs||0,clinical:r.clinical,tanglish:r.tanglish,original:r.original,note:r.note||''};side();draw(true)}
+function move(n){const L=shown(),i=L.findIndex(q=>q.id===cur),t=L[(i+n+L.length)%L.length];if(t)go(t.id)}
+$('list').onclick=e=>{const b=e.target.closest('[data-id]');if(b)go(b.dataset.id)};
+$('filter').onchange=$('cat').onchange=side;
+$('q').onclick=e=>{const b=e.target.closest('button');if(!b||!cur)return;const d=w(cur),q=Q.find(x=>x.id===cur);
+  if(b.dataset.o){const o=b.dataset.o;d.pick=q.type==='sata'?(d.pick.includes(o)?d.pick.filter(x=>x!==o):[...d.pick,o]):[o];draw();$('opts').querySelector(`[data-o="${o}"]`).focus()}
+  else if(b.id==='check'||b.id==='skip'){if(b.id==='skip')d.pick=[];d.open=true;draw()}
+  else if(b.id==='prev')move(-1);else if(b.id==='next')move(1)};
+$('q').oninput=e=>{const d=w(cur);if(e.target.id==='text')d.note=e.target.value;else if(e.target.name)d[e.target.name]=e.target.value};
+$('q').onsubmit=async e=>{e.preventDefault();if(saving)return;time();const id=cur,d=w(id),q=Q.find(x=>x.id===id),say=t=>{if(cur===id&&$('msg'))$('msg').textContent=t};
+  if(!d.clinical||!d.tanglish||!d.original)return say('Answer all three questions first.');
+  if((d.clinical==='change'||d.tanglish==='change'||d.original==='no')&&!d.note.trim())return say('Write what should change.');
+  if(!db||!me||!known)return say('Saving is not available right now. Your answers stay here while this page is open.');
+  saving=true;$('save').disabled=true;say('Saving…');
+  const rec={version:q.version,pick:d.pick,clinical:d.clinical,tanglish:d.tanglish,original:d.original,note:d.note.trim(),secs:Math.round(d.secs),at:new Date().toISOString()};
+  try{const ref=db.doc('reviews/'+me);await(R[me]?ref.update({items:{[id]:rec}}):ref.set({items:{[id]:rec}}));
+    R={...R,[me]:{items:{...(R[me]?.items||{}),[id]:rec}}};saving=false;side();if(cur===id){$('save').disabled=false;$('save').textContent='Update my review';say('Saved.')}
+  }catch(x){saving=false;if(cur===id&&$('save'))$('save').disabled=false;say(x?.code==='invalid_argument'?'You can read these questions but not save. Ask the owner for Contributor access.':'That did not save. Try again.')}};
+const note=t=>{$('note').hidden=!t;$('note').textContent=t||''};
+async function start(old){
+  try{Q=await(await fetch('questions.json')).json()}catch{$('prog').textContent='The questions did not load. Reload the page.';return}
+  $('cat').insertAdjacentHTML('beforeend',Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
+  if(old?.W)W=old.W;go(Q.some(q=>q.id===old?.cur)?old.cur:Q[0].id);scrollTo(0,0);
+  const[d,u]=await Promise.all([self.claude?.use?.('db'),self.claude?.use?.('user')]);db=d||null;me=await u?.id()||null;
+  if(!db||!me)return note('Reviews can’t be saved in this view. Open the page on claude.ai while signed in.');
+  const timer=setTimeout(()=>note('Saved reviews are slow to load. Wait before you save.'),10000);
+  db.collection('reviews').onSnapshot(async s=>{R=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
+    if(!s.metadata.fromCache){clearTimeout(timer);known=true;note('Time spent on each question is saved with your review, to plan how many reviewers we need. Other reviewers can see your name and notes.')}
+    const p=await u.profiles(Object.keys(R));names=Object.fromEntries(Object.keys(R).map(i=>[i,p[i]?.name]));side();
+    const q=Q.find(x=>x.id===cur);if(q&&mine(q)&&!w(cur).open&&!w(cur).pick.length){delete W[cur];const y=scrollY;go(cur);scrollTo(0,y)}
+  },()=>{clearTimeout(timer);known=false;note('Saved reviews can’t be reached. Reload the page to try again.')});
+}
+const h=self.claude?.hot;h?.snapshot?.(()=>({cur,W}));h?.ready?h.ready(start):start(h?.data??{});
+}</script></body></html>
