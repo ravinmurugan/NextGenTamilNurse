@@ -1,0 +1,100 @@
+{
+  "id": "ca-yt",
+  "name": "Yukon, Canada",
+  "profession": "RN",
+  "regulator": "Yukon Registered Nurses Association (YRNA)",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "guide": "https://www.yrna.ca/registration"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "RNs educated in the United States with a nursing degree may have a faster route. Ask YRNA."
+  ],
+  "routes": [
+    {
+      "id": "international",
+      "name": "Not yet registered in Canada",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "notify",
+        "inspire",
+        "currency",
+        "exam",
+        "record",
+        "course",
+        "apply"
+      ]
+    }
+  ],
+  "steps": {
+    "notify": {
+      "title": "Email YRNA to say you plan to apply, and start your profile",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "inspire": {
+      "title": "Complete the Inspire assessment (also checks credentials and English)",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "inspireDone",
+        "is": true
+      }
+    },
+    "currency": {
+      "title": "Show 1,125 RN hours or a nursing program in the last 5 years",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "hoursLast5Years",
+            "min": 1125
+          },
+          {
+            "fact": "yearsSinceNursingProgram",
+            "max": 5
+          }
+        ]
+      }
+    },
+    "exam": {
+      "title": "Pass the registration exam (NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "nclexRnPassed",
+        "is": true
+      }
+    },
+    "record": {
+      "title": "Get a criminal record check with a vulnerable sector check",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "course": {
+      "title": "Complete Yukon First Nations 101 (YFN101) or the accepted workshop",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "apply": {
+      "title": "Submit your application yourself and pay the fees",
+      "beforeApplying": false,
+      "source": "guide"
+    }
+  }
+}

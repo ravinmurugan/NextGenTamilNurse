@@ -1,0 +1,284 @@
+{
+  "id": "ca-nb",
+  "name": "New Brunswick, Canada",
+  "profession": "RN",
+  "regulator": "College of Nursing of New Brunswick (CNNB)",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "zones": "https://nanb.nb.ca/en/ien",
+    "zone1": "https://nanb.nb.ca/en/ien/zone1/step1/",
+    "zone5": "https://nanb.nb.ca/en/ien/zone5/step1/",
+    "nnas": "https://nanb.nb.ca/en/ien/zone5/step2",
+    "currency": "https://nanb.nb.ca/en/ien/zone4/step4",
+    "courses": "https://nanb.nb.ca/en/ien/zone4/step5",
+    "clinical": "https://nanb.nb.ca/en/ien/zone4/step6",
+    "exam": "https://nanb.nb.ca/en/ien/zone4/step7"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "If you chose “Another country” and studied in Kenya, Belgium, Switzerland, Lebanon or Morocco, your zone is different. Check CNNB’s zone page.",
+    "In Zone 4 you can choose an Inspire assessment instead of the courses.",
+    "NNAS is needed even if you have already passed the NCLEX-RN."
+  ],
+  "routes": [
+    {
+      "id": "zone1",
+      "name": "Zone 1: United States, Australia, New Zealand",
+      "source": "zones",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "educationCountry",
+            "in": [
+              "US",
+              "AU",
+              "NZ"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "navigation",
+        "nnas",
+        "apply",
+        "currency",
+        "exam"
+      ]
+    },
+    {
+      "id": "zone2",
+      "name": "Zone 2: United Kingdom, Ireland, Kenya",
+      "source": "zones",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "educationCountry",
+            "in": [
+              "GB",
+              "IE"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "navigation",
+        "nnas",
+        "apply",
+        "currency",
+        "courses",
+        "temporary",
+        "exam"
+      ]
+    },
+    {
+      "id": "zone3",
+      "name": "Zone 3: Belgium, France, Hong Kong, Switzerland",
+      "source": "zones",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "educationCountry",
+            "in": [
+              "FR",
+              "HK"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "navigation",
+        "nnas",
+        "apply",
+        "currency",
+        "courses",
+        "clinical",
+        "exam"
+      ]
+    },
+    {
+      "id": "zone4",
+      "name": "Zone 4: India, Lebanon, Morocco, Philippines",
+      "source": "zones",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "educationCountry",
+            "in": [
+              "IN",
+              "PH"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "navigation",
+        "nnas",
+        "apply",
+        "currency",
+        "courses-z4",
+        "clinical",
+        "exam"
+      ]
+    },
+    {
+      "id": "zone5",
+      "name": "Zone 5: all other countries",
+      "source": "zones",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "navigation",
+        "nnas",
+        "apply",
+        "language",
+        "currency",
+        "inspire",
+        "exam"
+      ]
+    }
+  ],
+  "steps": {
+    "navigation": {
+      "title": "Email the New Brunswick IEN Navigation Service (may unlock funding)",
+      "beforeApplying": true,
+      "source": "zone1"
+    },
+    "nnas": {
+      "title": "Get an NNAS Advisory Report",
+      "beforeApplying": true,
+      "source": "nnas",
+      "doneWhen": {
+        "fact": "nnasReport",
+        "is": true
+      }
+    },
+    "apply": {
+      "title": "Apply to CNNB yourself and pay the fee",
+      "beforeApplying": false,
+      "source": "nnas"
+    },
+    "language": {
+      "title": "Prove English or French proficiency",
+      "beforeApplying": false,
+      "source": "zone5",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "englishProof",
+            "is": true
+          },
+          {
+            "fact": "frenchProof",
+            "is": true
+          }
+        ]
+      }
+    },
+    "currency": {
+      "title": "Show RN practice or a nursing program in the last 5 years",
+      "beforeApplying": false,
+      "source": "currency",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "yearsSinceLastPractice",
+            "max": 5
+          },
+          {
+            "fact": "yearsSinceNursingProgram",
+            "max": 5
+          }
+        ]
+      }
+    },
+    "courses": {
+      "title": "Complete CNNB’s mandatory courses",
+      "beforeApplying": false,
+      "source": "zones"
+    },
+    "courses-z4": {
+      "title": "Complete the mandatory courses, including 160 hours of clinical practice",
+      "beforeApplying": false,
+      "source": "courses"
+    },
+    "clinical": {
+      "title": "Work under a temporary permit and finish 320 supervised hours",
+      "beforeApplying": false,
+      "source": "clinical"
+    },
+    "temporary": {
+      "title": "Get a Temporary Registration Permit",
+      "beforeApplying": false,
+      "source": "zones"
+    },
+    "inspire": {
+      "title": "Complete a competency assessment (Inspire) or a bridging program",
+      "beforeApplying": false,
+      "source": "zone5",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "inspireDone",
+            "is": true
+          },
+          {
+            "fact": "canadianBridgingDone",
+            "is": true
+          }
+        ]
+      }
+    },
+    "exam": {
+      "title": "Pass the registration exam (NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "exam",
+      "doneWhen": {
+        "fact": "nclexRnPassed",
+        "is": true
+      }
+    }
+  }
+}

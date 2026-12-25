@@ -1,0 +1,161 @@
+{
+  "id": "ca-nl",
+  "name": "Newfoundland and Labrador, Canada",
+  "profession": "RN",
+  "regulator": "Newfoundland and Labrador College of Nurses",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "guide": "https://nlcn.ca/apply/rn-applicants/internationally-educated-nurse-rn/",
+    "english": "https://nlcn.ca/apply/registration-requirements/english-language-proficiency/"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "You must have studied general nursing. Midwifery or public health training alone is not accepted.",
+    "If you do not have enough recent hours, supervised practice with a local employer or a bridging program may be possible."
+  ],
+  "routes": [
+    {
+      "id": "designated",
+      "name": "Designated country (education requirement met)",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "educationCountry",
+            "in": [
+              "AU",
+              "HK",
+              "IE",
+              "IN",
+              "NZ",
+              "NG",
+              "PH",
+              "GB",
+              "US"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "eca",
+        "apply",
+        "english",
+        "currency",
+        "record",
+        "exam"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General pathway",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "eca",
+        "apply",
+        "english",
+        "currency",
+        "record",
+        "inspire",
+        "exam"
+      ]
+    }
+  ],
+  "steps": {
+    "eca": {
+      "title": "Get an Educational Credential Assessment sent to the College",
+      "beforeApplying": true,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "ecaReport",
+        "is": true
+      }
+    },
+    "apply": {
+      "title": "Apply to the College yourself (using a consultant can cost you your eligibility)",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "english": {
+      "title": "Prove English proficiency (education, licence, experience or test)",
+      "beforeApplying": false,
+      "source": "english",
+      "doneWhen": {
+        "fact": "englishProof",
+        "is": true
+      }
+    },
+    "currency": {
+      "title": "Show 1,125 hours in 5 years, 450 hours in 2 years, or a nursing program in the last 3 years",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "hoursLast5Years",
+            "min": 1125
+          },
+          {
+            "fact": "hoursLast2Years",
+            "min": 450
+          },
+          {
+            "fact": "yearsSinceNursingProgram",
+            "max": 3
+          }
+        ]
+      }
+    },
+    "record": {
+      "title": "Get a criminal record check (from every country you lived in, if you are outside Canada)",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "inspire": {
+      "title": "Complete the Inspire assessment, or the full bridging program",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "inspireDone",
+            "is": true
+          },
+          {
+            "fact": "canadianBridgingDone",
+            "is": true
+          }
+        ]
+      }
+    },
+    "exam": {
+      "title": "Pass the registration exam (NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "nclexRnPassed",
+        "is": true
+      }
+    }
+  }
+}

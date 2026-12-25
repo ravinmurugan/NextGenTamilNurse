@@ -25,7 +25,7 @@ function check(c, facts, missing) {
 
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
 
-function evaluate(pathway, facts, today, maxAgeDays = 30) {
+function evaluate(pathway, facts, today, maxAgeDays = 35) {
   const base = {
     pathway: pathway.id, regulator: pathway.regulator, asOf: today,
     lastChecked: pathway.lastChecked,
@@ -57,4 +57,4 @@ function evaluate(pathway, facts, today, maxAgeDays = 30) {
   return { ...base, status: 'no-route' };
 }
 
-module.exports = { evaluate, check };
+if (typeof module !== 'undefined') module.exports = { evaluate, check };

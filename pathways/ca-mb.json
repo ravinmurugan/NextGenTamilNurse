@@ -1,0 +1,140 @@
+{
+  "id": "ca-mb",
+  "name": "Manitoba, Canada",
+  "profession": "RN",
+  "regulator": "College of Registered Nurses of Manitoba",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "standard": "https://www.crnm.mb.ca/wp-content/uploads/2022/01/Instructions-Internationally-Educated-Nurses-standard-June-1-2026.pdf",
+    "process": "https://www.crnm.mb.ca/wp-content/uploads/2023/01/New-IEN-Infographic-Apr26.pdf"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "You must be, or have been, registered as an RN in the country where you studied.",
+    "Manitoba closes a file if requirements are not received within 6 months."
+  ],
+  "routes": [
+    {
+      "id": "expedited",
+      "name": "Possible expedited pathway (extra eligibility rules apply)",
+      "source": "process",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "educationCountry",
+            "in": [
+              "US",
+              "AU",
+              "IE",
+              "NZ",
+              "GB"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "check-expedited",
+        "apply"
+      ]
+    },
+    {
+      "id": "standard",
+      "name": "Standard pathway",
+      "source": "standard",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "eca",
+        "apply",
+        "background",
+        "registration-proof",
+        "inspire",
+        "english",
+        "exam",
+        "transition-hours"
+      ]
+    }
+  ],
+  "steps": {
+    "check-expedited": {
+      "title": "Check that you meet the expedited pathway rules. If not, use the standard pathway",
+      "beforeApplying": true,
+      "source": "process"
+    },
+    "eca": {
+      "title": "Get an Educational Credential Assessment from an accepted provider",
+      "beforeApplying": true,
+      "source": "standard",
+      "doneWhen": {
+        "fact": "ecaReport",
+        "is": true
+      }
+    },
+    "apply": {
+      "title": "Apply to the College yourself and pay the fees",
+      "beforeApplying": false,
+      "source": "standard"
+    },
+    "background": {
+      "title": "Get three checks: criminal record, adult abuse registry and child abuse registry",
+      "beforeApplying": false,
+      "source": "standard"
+    },
+    "registration-proof": {
+      "title": "Have regulators verify your registrations from the last 7 years",
+      "beforeApplying": false,
+      "source": "standard"
+    },
+    "inspire": {
+      "title": "Complete the RN Competence Assessment (the College must refer you)",
+      "beforeApplying": false,
+      "source": "standard",
+      "doneWhen": {
+        "fact": "inspireDone",
+        "is": true
+      }
+    },
+    "english": {
+      "title": "Prove English proficiency before the exam",
+      "beforeApplying": false,
+      "source": "standard",
+      "doneWhen": {
+        "fact": "englishProof",
+        "is": true
+      }
+    },
+    "exam": {
+      "title": "Pass the registration exam (NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "standard",
+      "doneWhen": {
+        "fact": "nclexRnPassed",
+        "is": true
+      }
+    },
+    "transition-hours": {
+      "title": "Complete supervised or transitional hours, if the College asks",
+      "beforeApplying": false,
+      "source": "process"
+    }
+  }
+}

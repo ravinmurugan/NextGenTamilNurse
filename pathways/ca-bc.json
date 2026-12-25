@@ -1,0 +1,127 @@
+{
+  "id": "ca-bc",
+  "name": "British Columbia, Canada",
+  "profession": "RN",
+  "regulator": "British Columbia College of Nurses and Midwives (BCCNM)",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "guide": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "BCCNM says applicants are more likely to succeed if they finished nursing school, or practised consistently, in the last 10 years.",
+    "One application is assessed for both LPN and RN licensure."
+  ],
+  "routes": [
+    {
+      "id": "other-instructions",
+      "name": "Country with its own BCCNM instructions",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "educationCountry",
+            "in": [
+              "US",
+              "AU",
+              "NZ",
+              "GB"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "own-guide"
+      ]
+    },
+    {
+      "id": "international",
+      "name": "Educated outside Canada",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "work-permit-advice",
+        "inspire",
+        "apply",
+        "registration-proof",
+        "assessment",
+        "courses",
+        "exam"
+      ]
+    }
+  ],
+  "steps": {
+    "own-guide": {
+      "title": "Follow BCCNM’s separate instructions for your country",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "work-permit-advice": {
+      "title": "Get your work permit first (BCCNM strongly recommends this)",
+      "beforeApplying": true,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "canadaWorkAuthorization",
+        "is": true
+      }
+    },
+    "inspire": {
+      "title": "Apply to Inspire Global Assessments (checks identity, English, education and skills)",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "inspireDone",
+        "is": true
+      }
+    },
+    "apply": {
+      "title": "Apply to BCCNM yourself, at the same time as Inspire",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "registration-proof": {
+      "title": "Have employers and regulators send your practice and licence forms to BCCNM",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "assessment": {
+      "title": "Wait for BCCNM’s assessment of your file",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "courses": {
+      "title": "Complete any extra education BCCNM asks for (one course up to a bridging program)",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "exam": {
+      "title": "Pass the registration exam (NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "nclexRnPassed",
+        "is": true
+      }
+    }
+  }
+}

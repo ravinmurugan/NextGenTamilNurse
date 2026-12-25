@@ -51,3 +51,34 @@ test('Every pathway file: routes use real steps, and every step and route has a 
     for (const [id, s] of Object.entries(p.steps)) assert.ok(p.sources[s.source], id);
   }
 });
+const all = fs.readdirSync(dir).map(f => load(path.basename(f, '.json')));
+test('Canada: 12 regulators cover all 13 provinces and territories, and an Indian nurse gets a route in each', () => {
+  assert.equal(all.length, 12);
+  for (const p of all) assert.ok(['open', 'closed'].includes(evaluate(p, { ...nurse, canadianBridgingDone: false, hoursLast5Years: 1125 }, NOW).status), p.id);
+});
+test('Country decides the route in NL and NB', () => {
+  const route = (id, c) => evaluate(load(id), { ...nurse, educationCountry: c, practisingIn: [c] }, NOW).route;
+  assert.equal(route('ca-nl', 'IN'), 'designated'); assert.equal(route('ca-nl', 'LK'), 'general');
+  assert.equal(route('ca-nb', 'IN'), 'zone4'); assert.equal(route('ca-nb', 'LK'), 'zone5');
+});
+test('NT/NU: practice in India does not count, practice in the UK does', () => {
+  const r = c => evaluate(load('ca-nt'), { ...nurse, practisingIn: [c], canadianBridgingDone: false, hoursLast5Years: 1125 }, NOW).route;
+  assert.equal(r('IN'), 'inspire'); assert.equal(r('GB'), 'practice');
+});
+test('Quebec: passing the NCLEX-RN does not mark its exam as met', () =>
+  assert.equal(evaluate(load('ca-qc'), { ...nurse, nclexRnPassed: true }, NOW).steps.find(s => s.id === 'exam').state, 'to-do'));
+test('Programs: every item has a known place and an official https source, and search-only items say to confirm', () => {
+  const { items } = JSON.parse(fs.readFileSync(path.join(dir, '../programs/programs.json')));
+  const places = new Set(['ca', ...all.map(p => p.id)]);
+  for (const i of items) {
+    assert.ok(places.has(i.place), i.id); assert.match(i.source, /^https:\/\//);
+    if (i.read === 'search') assert.equal(i.status, 'Confirm first', i.id);
+  }
+});
+test('Monitor: finds new lines, and an unreadable page is never called unchanged', () => {
+  const { compare, hash, lines } = require('../monitor/check');
+  const a = lines('<p>You need 450 hours in the last two years.</p>'), b = lines('<p>You need 900 hours in the last two years.</p>');
+  assert.equal(compare(a.map(hash), a).status, 'unchanged');
+  assert.deepEqual(compare(a.map(hash), b), { status: 'changed', added: b, removed: 1 });
+  assert.equal(compare(a.map(hash), null).status, 'unreadable');
+});

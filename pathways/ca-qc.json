@@ -1,0 +1,100 @@
+{
+  "id": "ca-qc",
+  "name": "Quebec, Canada",
+  "profession": "RN",
+  "regulator": "Ordre des infirmières et infirmiers du Québec (OIIQ)",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "guide": "https://www.oiiq.org/acceder-profession/exercer-au-quebec/infirmiere-diplomee-hors-canada",
+    "rights": "https://www.oiiq.org/acceder-profession/infirmiere-diplomee-hors-canada/obtenir-le-droit-d-exercice"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "OIIQ’s pages are in French. This summary is our translation.",
+    "You get three tries at the OIIQ exam within two years."
+  ],
+  "routes": [
+    {
+      "id": "international",
+      "name": "Educated outside Canada and France",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "educationCountry",
+            "not": "FR"
+          }
+        ]
+      },
+      "steps": [
+        "self-assessment",
+        "equivalence",
+        "work-authorization",
+        "certificate",
+        "integration",
+        "exam",
+        "french",
+        "permit"
+      ]
+    }
+  ],
+  "steps": {
+    "self-assessment": {
+      "title": "Do the free online self-assessment",
+      "beforeApplying": true,
+      "source": "guide"
+    },
+    "equivalence": {
+      "title": "Apply to OIIQ to have your training recognized (equivalence)",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "work-authorization": {
+      "title": "Apply for Canadian and Quebec work authorization at the same time",
+      "beforeApplying": false,
+      "source": "rights",
+      "doneWhen": {
+        "fact": "canadaWorkAuthorization",
+        "is": true
+      }
+    },
+    "certificate": {
+      "title": "Get a registration certificate before clinical training",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "integration": {
+      "title": "Pass a professional integration program in Quebec",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "exam": {
+      "title": "Pass the OIIQ professional exam (Quebec does not use the NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "rights"
+    },
+    "french": {
+      "title": "Prove French. Without it, you get a 1-year temporary permit, renewable up to 3 times",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "frenchProof",
+        "is": true
+      }
+    },
+    "permit": {
+      "title": "Get your permit and join the OIIQ roll (Tableau)",
+      "beforeApplying": false,
+      "source": "guide"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ca-pe",
+  "name": "Prince Edward Island, Canada",
+  "profession": "RN",
+  "regulator": "Prince Edward Island College of Nursing and Midwifery (PEICNM)",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "guide": "https://peicnm.ca/registration-requirements/internationally-educated-registered-nurse/"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "PEI counts hours over 3 years. This page asks about 2 years, so you may meet the rule even if it shows “To do”."
+  ],
+  "routes": [
+    {
+      "id": "international",
+      "name": "Not registered in Canada",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "nnas",
+        "jurisprudence",
+        "apply",
+        "english",
+        "currency",
+        "exam",
+        "record-check",
+        "liability"
+      ]
+    }
+  ],
+  "steps": {
+    "nnas": {
+      "title": "Get an NNAS Advisory Report",
+      "beforeApplying": true,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "nnasReport",
+        "is": true
+      }
+    },
+    "jurisprudence": {
+      "title": "Pass the 25-question RN jurisprudence exam on your PEICNM dashboard",
+      "beforeApplying": true,
+      "source": "guide"
+    },
+    "apply": {
+      "title": "Apply to PEICNM yourself (applications by a third party are not accepted)",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "english": {
+      "title": "Prove English proficiency",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "englishProof",
+        "is": true
+      }
+    },
+    "currency": {
+      "title": "Show 450 RN hours, a nursing program or a refresher program in the last 3 years",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "hoursLast2Years",
+            "min": 450
+          },
+          {
+            "fact": "yearsSinceNursingProgram",
+            "max": 3
+          }
+        ]
+      }
+    },
+    "exam": {
+      "title": "Pass the registration exam (NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "nclexRnPassed",
+        "is": true
+      }
+    },
+    "record-check": {
+      "title": "Get a criminal record check (valid 6 months, so leave it late)",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "liability": {
+      "title": "Buy professional liability protection",
+      "beforeApplying": false,
+      "source": "guide"
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "ca-nt",
+  "name": "Northwest Territories and Nunavut, Canada",
+  "profession": "RN",
+  "regulator": "College of Nurses of the Northwest Territories and Nunavut (CNNN)",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "guide": "https://cannn.ca/ien/"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "CNNN’s page for international nurses does not mention the NCLEX-RN. Ask CNNN which exam you need."
+  ],
+  "routes": [
+    {
+      "id": "bridging",
+      "name": "Canadian bridging program",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "canadianBridgingDone",
+            "is": true
+          }
+        ]
+      },
+      "steps": [
+        "confirm",
+        "english",
+        "registration-proof",
+        "record",
+        "apply"
+      ]
+    },
+    {
+      "id": "practice",
+      "name": "Recent practice in an approved country",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          },
+          {
+            "fact": "practisingIn",
+            "in": [
+              "US",
+              "AU",
+              "NZ",
+              "GB"
+            ]
+          },
+          {
+            "any": [
+              {
+                "fact": "hoursLast5Years",
+                "min": 1125
+              },
+              {
+                "fact": "hoursLast2Years",
+                "min": 450
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "confirm",
+        "english",
+        "registration-proof",
+        "record",
+        "apply"
+      ]
+    },
+    {
+      "id": "inspire",
+      "name": "Inspire Global Assessment",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "referral",
+        "inspire",
+        "english",
+        "decision",
+        "apply"
+      ]
+    }
+  ],
+  "steps": {
+    "confirm": {
+      "title": "Contact CNNN to confirm that you fit this route",
+      "beforeApplying": true,
+      "source": "guide"
+    },
+    "referral": {
+      "title": "Apply to CNNN for a referral (you must be referred before contacting Inspire)",
+      "beforeApplying": true,
+      "source": "guide"
+    },
+    "inspire": {
+      "title": "Complete the Inspire assessment, including an in-person skills lab",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "inspireDone",
+        "is": true
+      }
+    },
+    "decision": {
+      "title": "Wait for CNNN’s decision on your eligibility",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "english": {
+      "title": "Prove English proficiency",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "englishProof",
+        "is": true
+      }
+    },
+    "registration-proof": {
+      "title": "Provide verification of your nursing registrations",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "record": {
+      "title": "Get a criminal record check",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "apply": {
+      "title": "Submit your registration application yourself and pay the fee",
+      "beforeApplying": false,
+      "source": "guide"
+    }
+  }
+}

@@ -9,10 +9,14 @@ One place where a nurse educated anywhere can:
 1. enter their education, licences, experience and goals once
 2. compare provinces and states, and see which routes look open to them
 3. follow a personal checklist with official links, dates and documents
-4. prepare for the NCLEX, with explanations in their own language
+4. prepare for the NCLEX, in English, with optional help in their own language
 5. get ready for work in the new country
 
-**Start with one group: nurses educated in India who want an RN licence in Nova Scotia or Ontario.** The design covers every country, but each new province or state is a promise to keep its rules correct. Two done well are more useful than 60 that go out of date.
+**Language rule: English is always shown.** It is the language of the exam, the paperwork and the job. Tamil is optional help beside it, never a replacement. Malayalam, Telugu and Kannada can follow when a nurse who speaks the language can review the wording.
+
+**Community:** Tamil nurses first, then the rest of South India. The core guide stays free.
+
+**Start with one group: Tamil-speaking nurses educated in India who want an RN licence in Nova Scotia or Ontario.** The design covers every country, but each new province or state is a promise to keep its rules correct. Two done well are more useful than 60 that go out of date.
 
 ## 2. What the current rules taught us
 
@@ -65,12 +69,12 @@ The current employer's name is optional. Employer type and specialty are usually
 | Database and login | Supabase, Canadian region | Each nurse can read only their own rows |
 | Hosting | Vercel | Simple to run and to preview changes |
 | Rules and questions | Files in this repo | Every change has a date, an author and a review |
-| Page monitoring | Daily check of regulator pages | Alerts a person. Never updates a rule by itself |
+| Page monitoring | Monthly check of every official page (`monitor/check.js`) | Drafts changes for a person to approve. Never publishes a rule by itself |
 | Reminders | Email | Expiring tests, reopening dates, rule changes |
 
 **Main tables:** `profiles`, `education`, `licences`, `employment`, `language_tests`, `goals`, `plan_steps`, `consents`, `question_attempts`.
 
-**When a rule changes:** a reviewer approves the new file, the engine re-runs saved plans, and affected nurses are told what changed. A rule not checked for 30 days shows a warning.
+**When a rule changes:** a reviewer approves the new file, the engine re-runs saved plans, and affected nurses are told what changed. A rule not checked for 35 days shows a warning.
 
 ## 6. Legal and safety limits
 

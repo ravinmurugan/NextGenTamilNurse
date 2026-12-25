@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RN route checker draft</title>
+<meta name="claude:search" content="A draft RN licence guide for internationally educated nurses, covering all 13 Canadian provinces and territories. A nurse answers short questions, compares every province, opens one to see its steps with official links, and browses funding programs and immigration news. English throughout, with optional Tamil or Tanglish help. Hibiscus red page with steps drawn along a path.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0710);--ink:light-dark(#2a0613,#ffeef2);--soft:light-dark(#6d3a4a,#dcaab8);--line:light-dark(#e3c3cc,#5b2636);--red:light-dark(#b00f3c,#8c0a2e);--hot:light-dark(#b00f3c,#ff9db3);--gold:#ffc21a;--panel:light-dark(#fff3d1,#3a1a12);--good:light-dark(#0b6b3a,#7fe0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Anek Tamil","Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1200px;margin:auto;padding:22px max(16px,4vw)}
+header{background:var(--red);color:#fff}h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}header p{margin:0;max-width:60ch}
+.draft{background:var(--gold);color:#2a0613;font-weight:600}.draft .in{padding-block:12px}
+h2{font-size:26px;line-height:1.2;margin:0 0 14px}h3{font-size:23px;line-height:1.2;margin:0}
+main{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+.seg{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;width:fit-content;max-width:100%;margin-bottom:20px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}.seg button{border:0;background:none;padding:4px 14px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label,legend{font-weight:600;display:block;padding:0}.h{display:block;font-weight:400;color:var(--soft);font-size:16px}
+.q{margin-bottom:18px}select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:9px;width:100%;min-height:46px;padding:6px 10px;margin-top:6px}
+.q.ask select{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+fieldset{border:0;margin:0 0 18px;padding:0}.ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;padding:9px 0;min-height:44px}.ck input{width:22px;height:22px;flex:none;accent-color:#b00f3c;margin:2px 0}
+.plain{background:none;border:1.5px solid var(--ink);border-radius:9px;padding:6px 18px}
+small{font-size:14px;color:var(--soft)}a{color:inherit}
+#out{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+.st{display:inline-block;font-weight:700;border-radius:7px;padding:4px 12px;margin:10px 0 6px;background:var(--panel)}.st.open{background:#0b6b3a;color:#fff}.st.closed{background:var(--red);color:#fff}
+ol{list-style:none;margin:14px 0;padding:0}li{position:relative;padding:0 0 20px 40px}li::before{content:"";position:absolute;left:4px;top:3px;width:18px;height:18px;border-radius:50%;border:3px solid var(--hot);background:var(--bg);z-index:1}
+li::after{content:"";position:absolute;left:14px;top:20px;bottom:-4px;width:4px;background:var(--gold)}li:last-child::after{display:none}
+li.looks-met::before{background:var(--good);border-color:var(--good)}li.unknown::before{border-style:dashed}
+li b{display:block;font-weight:600}li.mark{padding:4px 0 18px 40px;font-weight:700;color:var(--hot)}li.mark::before{display:none}li.mark::after{top:0}
+#list{border-top:1px solid var(--line)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 10px;font-weight:600;line-height:1.3}
+.row[aria-pressed=true]{background:var(--panel);box-shadow:inset 5px 0 0 var(--hot)}.row .st{margin:0;font-size:14px;padding:3px 9px;flex:none;max-width:52%}.row:hover{background:var(--panel)}
+.notes{list-style:disc;padding-left:20px}.notes li{padding:0 0 8px}.notes li::before,.notes li::after{display:none}
+.filters{display:grid;gap:14px;grid-template-columns:1fr;max-width:620px;margin-bottom:10px}
+.item{border-top:1px solid var(--line);padding:18px 0}.item h3{font-size:20px;margin:2px 0 6px}.item p{margin:0 0 6px;max-width:68ch}.item .st{margin:0 0 4px;font-size:14px;padding:3px 9px}
+@media(min-width:560px){.filters{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){main{grid-template-columns:minmax(280px,4fr) 9fr}#out{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#news{grid-column:1/-1}#items{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
+footer{border-top:1px solid var(--line)}
+</style></head><body>
+<header><div class="in"><h1>Find your RN route to Canada</h1><p>Answer what you can. Compare every province and territory, then open one to see its steps.</p></div></header>
+<div class="draft"><div class="in">Draft for review. Do not make decisions or pay fees based on this page. Always check the regulator’s own site.</div></div>
+<main class="in"><form id="f"><h2>About you</h2><div class="seg" id="langs" role="group" aria-label="Extra help language"><button type="button" data-l="en">English only</button><button type="button" data-l="ta" lang="ta">+ தமிழ்</button><button type="button" data-l="tl">+ Tanglish</button></div>
+<div id="qs"></div><button type="button" class="plain" id="clear">Clear my answers</button><p><small>Your answers stay in this browser. They are not sent to anyone.</small></p></form>
+<section id="routes"><h2>Your routes</h2><div class="q"><label for="asof">Show the rules for</label><select id="asof"></select></div><div id="out"><div id="list">Loading the rules…</div><div id="detail" aria-live="polite"></div></div></section>
+<section id="news"><h2>Programs and news</h2><p>Funding, support, licensing changes and immigration news. Every item links to its official page. Programs can close without notice.</p><div class="filters"><div><label for="place">Place</label><select id="place"></select></div><div><label for="kind">Type</label><select id="kind"></select></div></div><div id="items"></div></section></main>
+<footer><div class="in"><small>General licensing information, not immigration or legal advice. Not connected to any regulator. For immigration questions, speak to a lawyer or a licensed immigration consultant. Report a mistake: <a href="mailto:nextgentamilnurse@gmail.com">nextgentamilnurse@gmail.com</a></small></div></footer>
+<script src="evaluate.js"></script>
+<script>{
+const $=i=>document.getElementById(i),KEY='ngtn-route-1',C=[['IN','India'],['LK','Sri Lanka'],['MY','Malaysia'],['SG','Singapore'],['PH','Philippines'],['NG','Nigeria'],['GB','United Kingdom'],['AU','Australia'],['NZ','New Zealand'],['US','United States'],['AE','United Arab Emirates'],['SA','Saudi Arabia'],['QA','Qatar'],['IE','Ireland'],['HK','Hong Kong'],['FR','France'],['OTHER','Another country']];
+const YN=[['y','Yes',true],['n','No',false]];
+const Q=[
+{f:'educationCountry',en:'Where did you complete your nursing education?',ta:'Nursing எந்த நாட்டுல படிச்சீங்க?',tl:'Nursing endha naattula padicheenga?',o:[...C,['CA','Canada']].map(c=>[...c,c[0]])},
+{f:'practisingIn',en:'Where are you licensed and working as an RN now?',ta:'இப்போ எந்த நாட்டுல RN licence-ஓட வேலை செய்யுறீங்க?',tl:'Ippo endha naattula RN licence-oda velai seiyareenga?',o:[...C.map(c=>[...c,[c[0]]]),['none','Not working as an RN now',[]]]},
+{f:'licensedInCanada',en:'Do you already hold an RN licence in any Canadian province?',ta:'Canada-ல ஏதாவது province-ல RN licence இருக்கா?',tl:'Canada-la edhavadhu province-la RN licence irukka?',o:YN},
+{f:'nsJobOffer',en:'Do you have a nursing job offer from a Nova Scotia health employer?',ta:'Nova Scotia-ல nursing job offer இருக்கா?',tl:'Nova Scotia-la nursing job offer irukka?',o:YN},
+{f:'canadaWorkAuthorization',en:'Are you legally authorized to live and work in Canada as a nurse?',ta:'Canada-ல nurse-ஆ வேலை செய்ய சட்டப்படி அனுமதி இருக்கா?',tl:'Canada-la nurse-a velai seiya sattappadi anumadhi irukka?',o:YN},
+{f:'yearsSinceLastPractice',en:'When did you last work as an RN?',ta:'கடைசியா எப்போ RN-ஆ வேலை செஞ்சீங்க?',tl:'Kadaisiya eppo RN-a velai senjeenga?',o:[['0','I work as an RN now',0],['2','Within the last 3 years',2],['4','3 to 5 years ago',4],['9','More than 5 years ago, or never',9]]},
+{f:'hoursLast5Years',en:'How many hours have you worked as an RN in the last 5 years?',ta:'கடந்த 5 வருஷத்துல RN-ஆ எத்தனை மணி நேரம் வேலை செஞ்சீங்க?',tl:'Kadandha 5 varushathula RN-a ethanai mani neram velai senjeenga?',o:[['c','1,125 hours or more',1125],['b','320 to 1,124 hours',320],['a','Fewer than 320 hours',0]]},
+{f:'hoursLast2Years',en:'Have you worked at least 450 hours as an RN in the last 2 years?',ta:'கடந்த 2 வருஷத்துல RN-ஆ 450 மணி நேரமாவது வேலை செஞ்சீங்களா?',tl:'Kadandha 2 varushathula RN-a 450 mani neramaavadhu velai senjeengala?',o:[['y','Yes',450],['n','No',0]]},
+{f:'yearsSinceNursingProgram',en:'When did you finish your nursing program?',ta:'Nursing program எப்போ முடிச்சீங்க?',tl:'Nursing program eppo mudicheenga?',o:[['2','Within the last 3 years',2],['4','3 to 5 years ago',4],['9','More than 5 years ago',9]]}];
+const K=[['englishProof','Current proof of English the regulator accepts','Regulator ஏத்துக்கிற English proof','Regulator yethukkira English proof'],['frenchProof','Current proof of French (Ontario, Quebec, New Brunswick)','French proof இருக்கு','French proof irukku'],['nclexRnPassed','NCLEX-RN passed','NCLEX-RN pass பண்ணியாச்சு','NCLEX-RN pass panniyachu'],['nnasReport','NNAS Advisory Report','NNAS report வந்தாச்சு','NNAS report vandhachu'],['ecaReport','Educational Credential Assessment (Alberta, Manitoba, Newfoundland and Labrador)','ECA report வந்தாச்சு','ECA report vandhachu'],['inspireDone','Inspire Global Assessment completed','Inspire assessment முடிஞ்சது','Inspire assessment mudinjadhu'],['canadianBridgingDone','Canadian nursing bridging program finished','Canada bridging program முடிஞ்சது','Canada bridging program mudinjadhu'],['onCredentialAssessment','Credential assessment from a CNO-approved provider (Ontario)','Ontario credential assessment முடிஞ்சது','Ontario credential assessment mudinjadhu'],['transitionEducationDone','Transition to Practice education','Transition to Practice படிப்பு முடிஞ்சது','Transition to Practice padippu mudinjadhu'],['onJurisprudencePassed','Ontario jurisprudence exam passed','Ontario jurisprudence exam pass','Ontario jurisprudence exam pass']];
+const H={eca:['உங்க படிப்பை அங்கீகரிச்ச நிறுவனம் check பண்ணணும்','Unga padippa angeegaricha niruvanam check pannanum'],inspire:['Inspire உங்க nursing திறமையை test பண்ணும்','Inspire unga nursing thiramaiya test pannum'],record:['Police record check எடுக்கணும்','Police record check edukkanum'],french:['French தெரியும்னு காட்டணும்','French theriyum-nu kaattanum'],'registration-proof':['உங்க nursing council நேரடியா proof அனுப்பணும்','Unga nursing council neradiya proof anuppanum'],courses:['கேக்குற courses-ஐ முடிக்கணும்','Kekkura courses-a mudikkanum'],'courses-z4':['Courses-ஓட 160 மணி நேரம் clinical முடிக்கணும்','Courses-oda 160 mani neram clinical mudikkanum'],clinical:['320 மணி நேரம் supervision-ல வேலை செய்யணும்','320 mani neram supervision-la velai seiyanum'],navigation:['முதல்ல email பண்ணுங்க. Funding கிடைக்கலாம்','Mudhalla email pannunga. Funding kidaikkalaam'],'work-authorization':['Canada-ல nurse-ஆ வேலை செய்ய சட்டப்படி அனுமதி வாங்கணும்','Canada-la nurse-a velai seiya sattappadi anumadhi vaanganum'],'transition-education':['Canada nursing பத்தின படிப்பை முடிக்கணும்','Canada nursing pathina padippa mudikkanum'],nnas:['NNAS உங்க படிப்பு, documents எல்லாம் check பண்ணும்','NNAS unga padippu, documents ellaam check pannum'],english:['English தெரியும்னு proof காட்டணும்','English theriyum-nu proof kaattanum'],language:['English இல்லைன்னா French proof காட்டணும்','English illa-na French proof kaattanum'],currency:['சமீபத்துல nurse-ஆ வேலை செஞ்சதை காட்டணும்','Sameebathula nurse-a velai senjadha kaattanum'],practice:['கடந்த 3 வருஷத்துல வேலை இல்லைன்னா படிப்பை காட்டணும்','Kadandha 3 varushathula velai illa-na padippa kaattanum'],apply:['நீங்களே apply பண்ணணும். Password யாருக்கும் கொடுக்காதீங்க','Neengale apply pannanum. Password yaarukkum kodukkaadheenga'],exam:['Exam pass பண்ணணும்','Exam pass pannanum'],'credential-assessment':['உங்க படிப்பை CNO approve பண்ண நிறுவனம் check பண்ணணும்','Unga padippa CNO approve panna niruvanam check pannanum'],transition:['Canada-ல nursing எப்படின்னு தெரியும்னு காட்டணும்','Canada-la nursing eppadi-nu theriyum-nu kaattanum'],jurisprudence:['Ontario nursing சட்டம் பத்தின exam','Ontario nursing sattam pathina exam'],'record-check':['Police record check. 6 மாசம்தான் செல்லும்','Police record check. 6 maasam dhaan sellum']};
+let s={lang:'ta',a:{},k:{}},P=[],N=[];
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.a&&o.k)s={...s,...o}}catch{}
+const n=new Date(),two=x=>String(x).padStart(2,'0'),TODAY=`${n.getFullYear()}-${two(n.getMonth()+1)}-${two(n.getDate())}`;
+const nice=d=>{const[y,m,x]=d.split('-');return `${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${+x}, ${y}`};
+const help=(ta,tl)=>s.lang==='en'?'':`<span class="h" lang="${s.lang==='tl'?'ta-Latn':'ta'}">${s.lang==='ta'?ta:tl}</span>`;
+$('asof').innerHTML=`<option value="${TODAY}">Today, ${nice(TODAY)}</option>`+(TODAY<'2027-05-04'?'<option value="2027-05-04">May 4, 2027, when Nova Scotia changes again</option>':'');
+function form(){document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===s.lang));
+$('qs').innerHTML=Q.map(q=>`<div class="q" id="w-${q.f}"><label for="${q.f}">${q.en}${help(q.ta,q.tl)}</label><select id="${q.f}"><option value="">Not answered or not sure</option>${q.o.map(o=>`<option value="${o[0]}" ${s.a[q.f]===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`).join('')+
+`<fieldset><legend>Tick what you have already finished${help('முடிச்சதை tick பண்ணுங்க','Mudichadha tick pannunga')}</legend>${K.map(k=>`<label class="ck"><input type="checkbox" id="${k[0]}" ${s.k[k[0]]?'checked':''}><span>${k[1]}${help(k[2],k[3])}</span></label>`).join('')}</fieldset>`}
+function facts(){const f={};for(const q of Q){const o=q.o.find(o=>o[0]===s.a[q.f]);if(o)f[q.f]=o[2]}for(const k of K)f[k[0]]=!!s.k[k[0]];return f}
+const src=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,short=p=>p.name.replace(', Canada','');
+const pill=r=>r.status==='need-info'?'<span class="st">Need more information</span>':!r.route?'<span class="st">Not covered</span>':`<span class="st ${r.status}">${r.status==='closed'?'Closed until '+nice(r.opens):'Route is open'}</span>`;
+function results(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}
+if(!P.length)return;const f=facts(),day=$('asof').value,R=P.map(p=>evaluate(p,f,day));
+if(!P.some(p=>p.id===s.sel))s.sel=P[0].id;const n=P.findIndex(p=>p.id===s.sel),p=P[n],r=R[n],ask=new Set(r.ask||[]);
+$('list').innerHTML=P.map((p,k)=>`<button type="button" class="row" data-p="${p.id}" aria-pressed="${k===n}"><span>${short(p)}</span>${pill(R[k])}</button>`).join('');
+let b='';
+if(r.status==='need-info')b=`${pill(r)}<p>Answer the highlighted question${r.ask.length>1?'s':''}:</p><ol>${r.ask.map(x=>{const q=Q.find(q=>q.f===x)||{en:(K.find(k=>k[0]===x)||[x,x])[1]};return `<li class="unknown"><b>${q.en}</b></li>`}).join('')}</ol>`;
+else if(!r.route)b=`${pill(r)}<p>This guide does not cover your situation here. If you studied in Canada, already hold a Canadian licence, or have a country-specific agreement, use the regulator’s ${src(Object.values(p.sources)[0],'official page')}.</p>`;
+else{const li=x=>`<li class="${x.state}"><b>${x.title}</b>${s.lang==='en'||!H[x.id]?'':help(H[x.id][0],H[x.id][1])}<small>${{'looks-met':'Looks met','to-do':'To do',unknown:'Answer more questions to check this'}[x.state]} · ${src(x.source,'Official source')}</small></li>`;
+const pre=r.steps.filter(x=>x.beforeApplying),post=r.steps.filter(x=>!x.beforeApplying);
+b=`${pill(r)}<p>${r.routeName}. ${r.status==='closed'?'You cannot apply yet, but you can start the steps marked “before you apply”.':'You still need to meet every step.'} ${src(r.source,'Official source')}</p><ol>${pre.length?'<li class="mark">Before you apply</li>'+pre.map(li).join(''):''}<li class="mark">${pre.length?'Then':'Steps'}</li>${post.map(li).join('')}</ol>`}
+if((p.notes||[]).length)b+=`<b>Good to know</b><ul class="notes">${p.notes.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('detail').innerHTML=`<h3>${short(p)}</h3><small>${p.regulator}</small><br>${b}<small>Rules read ${nice(p.lastChecked)}. ${r.reviewed?'Reviewed.':'Not yet reviewed by a nurse.'}${evaluate(p,f,TODAY).stale?' <b>These rules may be out of date.</b>':''}</small>`;
+document.querySelectorAll('.q').forEach(e=>e.classList.toggle('ask',ask.has(e.id.slice(2))))}
+function news(){const a=$('place').value,k=$('kind').value,old=d=>(Date.parse(TODAY)-Date.parse(d))/864e5>35;
+const l=N.filter(i=>(!i.ends||TODAY<i.ends)&&(!a||i.place===a||i.place==='ca')&&(!k||i.type===k)),nm=i=>i.place==='ca'?'All of Canada':short(P.find(p=>p.id===i.place));
+$('items').innerHTML=l.map(i=>`<article class="item"><span class="st ${i.status==='Open now'?'open':''}">${i.status}</span> <small>${nm(i)} · ${i.type}</small><h3>${i.title}</h3><p>${i.text}</p><small>${i.published?'Announced '+nice(i.published)+'. ':''}${i.read==='page'?'Page read '+nice(i.lastChecked)+'.':'We have seen only a search summary of this page. Confirm the details there.'}${old(i.lastChecked)?' <b>This may be out of date.</b>':''} ${src(i.source,'Official page')}</small></article>`).join('')||'<p>Nothing listed for this choice yet.</p>'}
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='checkbox')s.k[t.id]=t.checked;else if(t.id==='place'||t.id==='kind')return news();else if(t.id!=='asof')s.a[t.id]=t.value;results()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){s.sel=b.dataset.p;results();document.querySelector(`[data-p="${s.sel}"]`).focus({preventScroll:true});if(innerWidth<900)$('detail').scrollIntoView({block:'start'});return}if(b.dataset.l)s.lang=b.dataset.l;else if(b.id==='clear'){s.a={};s.k={}}form();results()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+form();
+const J=x=>fetch(x+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});
+const esc=v=>typeof v==='string'?v.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])):Array.isArray(v)?v.map(esc):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,esc(x)])):v;
+Promise.all([...['ab','bc','mb','nb','nl','nt','ns','on','pe','qc','sk','yt'].map(x=>J('ca-'+x)),J('programs')]).then(x=>{x=esc(x);N=x.pop().items;P=x;const o=(v,t)=>`<option value="${v}">${t}</option>`;$('place').innerHTML=o('','Everywhere')+P.map(p=>o(p.id,short(p))).join('');$('kind').innerHTML=o('','Everything')+[...new Set(N.map(i=>i.type))].map(t=>o(t,t)).join('');results();news()}).catch(()=>{$('list').textContent='The rules could not be loaded. Please reload the page.'});
+}</script></body></html>

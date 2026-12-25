@@ -1,0 +1,106 @@
+{
+  "id": "ca-sk",
+  "name": "Saskatchewan, Canada",
+  "profession": "RN",
+  "regulator": "College of Registered Nurses of Saskatchewan (CRNS)",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "guide": "https://www.crns.ca/register-license/"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "Without recent practice, CRNS may ask for more education, such as a bridging program."
+  ],
+  "routes": [
+    {
+      "id": "international",
+      "name": "Never licensed in Canada",
+      "source": "guide",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "nnas",
+        "apply",
+        "english",
+        "registration-proof",
+        "practice",
+        "exam"
+      ]
+    }
+  ],
+  "steps": {
+    "nnas": {
+      "title": "Get an NNAS Advisory Report",
+      "beforeApplying": true,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "nnasReport",
+        "is": true
+      }
+    },
+    "apply": {
+      "title": "Apply to CRNS yourself, with your NNAS numbers",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "english": {
+      "title": "Prove English proficiency (test, program, or employer statement)",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "englishProof",
+        "is": true
+      }
+    },
+    "registration-proof": {
+      "title": "Send proof of your first and most recent nursing registration",
+      "beforeApplying": false,
+      "source": "guide"
+    },
+    "practice": {
+      "title": "Show RN practice, a re-entry program, or a nursing program plus NCLEX in the last 3 years",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "yearsSinceLastPractice",
+            "max": 3
+          },
+          {
+            "all": [
+              {
+                "fact": "yearsSinceNursingProgram",
+                "max": 3
+              },
+              {
+                "fact": "nclexRnPassed",
+                "is": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "exam": {
+      "title": "Pass the registration exam (NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "guide",
+      "doneWhen": {
+        "fact": "nclexRnPassed",
+        "is": true
+      }
+    }
+  }
+}

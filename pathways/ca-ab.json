@@ -1,0 +1,127 @@
+{
+  "id": "ca-ab",
+  "name": "Alberta, Canada",
+  "profession": "RN",
+  "regulator": "College of Registered Nurses of Alberta (CRNA)",
+  "lastChecked": "2026-12-25",
+  "reviewedBy": null,
+  "sources": {
+    "steps": "https://www.nurses.ab.ca/nursing-in-alberta/international-applicants/five-steps-to-a-permit/",
+    "competency": "https://www.nurses.ab.ca/nursing-in-alberta/international-applicants/options-for-confirming-competency/",
+    "currency": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/currency-of-practice/",
+    "english": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/english-language-proficiency/",
+    "requirements": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/"
+  },
+  "validFrom": "2026-12-25",
+  "notes": [
+    "Alberta accepts only CELBAN and IELTS Academic as English tests.",
+    "The NCLEX-RN does not count as proof of recent practice or of English."
+  ],
+  "routes": [
+    {
+      "id": "international",
+      "name": "International applicant",
+      "source": "competency",
+      "when": {
+        "all": [
+          {
+            "fact": "licensedInCanada",
+            "is": false
+          },
+          {
+            "fact": "educationCountry",
+            "not": "CA"
+          }
+        ]
+      },
+      "steps": [
+        "apply",
+        "eca",
+        "english",
+        "currency",
+        "exam",
+        "record",
+        "jurisprudence",
+        "liability"
+      ]
+    }
+  ],
+  "steps": {
+    "apply": {
+      "title": "Create your College Connect account yourself (you can start at any time)",
+      "beforeApplying": false,
+      "source": "steps"
+    },
+    "eca": {
+      "title": "Get a credential assessment from an approved service, or an NNAS report",
+      "beforeApplying": false,
+      "source": "competency",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "ecaReport",
+            "is": true
+          },
+          {
+            "fact": "nnasReport",
+            "is": true
+          }
+        ]
+      }
+    },
+    "english": {
+      "title": "Prove English proficiency (test, English nursing program, or 250 hours in an English setting)",
+      "beforeApplying": false,
+      "source": "english",
+      "doneWhen": {
+        "fact": "englishProof",
+        "is": true
+      }
+    },
+    "currency": {
+      "title": "Show 450 hours in 2 practice years, or 1,125 hours or a nursing program in 5",
+      "beforeApplying": false,
+      "source": "currency",
+      "doneWhen": {
+        "any": [
+          {
+            "fact": "hoursLast2Years",
+            "min": 450
+          },
+          {
+            "fact": "hoursLast5Years",
+            "min": 1125
+          },
+          {
+            "fact": "yearsSinceNursingProgram",
+            "max": 5
+          }
+        ]
+      }
+    },
+    "exam": {
+      "title": "Pass the registration exam (NCLEX-RN)",
+      "beforeApplying": false,
+      "source": "competency",
+      "doneWhen": {
+        "fact": "nclexRnPassed",
+        "is": true
+      }
+    },
+    "record": {
+      "title": "Complete a criminal record check",
+      "beforeApplying": false,
+      "source": "requirements"
+    },
+    "jurisprudence": {
+      "title": "Complete the Alberta Jurisprudence and Protecting Patients courses",
+      "beforeApplying": false,
+      "source": "steps"
+    },
+    "liability": {
+      "title": "Buy professional liability protection",
+      "beforeApplying": false,
+      "source": "steps"
+    }
+  }
+}
