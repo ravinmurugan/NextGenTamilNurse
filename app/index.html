@@ -72,7 +72,9 @@ $('qs').innerHTML=Q.map(q=>`<div class="q" id="w-${q.f}"><label for="${q.f}">${q
 `<fieldset><legend>Tick what you have already finished${help('முடிச்சதை tick பண்ணுங்க','Mudichadha tick pannunga')}</legend>${K.map(k=>`<label class="ck"><input type="checkbox" id="${k[0]}" ${s.k[k[0]]?'checked':''}><span>${k[1]}${help(k[2],k[3])}</span></label>`).join('')}</fieldset>`}
 function facts(){const f={};for(const q of Q){const o=q.o.find(o=>o[0]===s.a[q.f]);if(o)f[q.f]=o[2]}for(const k of K)f[k[0]]=!!s.k[k[0]];return f}
 const src=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,short=p=>p.name.replace(', Canada','');
-const pill=r=>r.status==='need-info'?'<span class="st">Need more information</span>':!r.route?'<span class="st">Not covered</span>':`<span class="st ${r.status}">${r.status==='closed'?'Closed until '+nice(r.opens):'Route is open'}</span>`;
+const pill=r=>r.status==='need-info'?'<span class="st">Need more information</span>':!r.route?'<span class="st">Not covered</span>':`<span class="st ${r.status}">${r.status==='closed'?'Closed until '+nice(r.opens):'Applications open'}</span>`;
+// A step is "marked done" only if it rests on tick boxes alone. Otherwise it came from an answer.
+const ticked=st=>[...JSON.stringify(st.doneWhen||{}).matchAll(/"fact":"(\w+)"/g)].every(m=>K.some(k=>k[0]===m[1]));
 function results(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}
 if(!P.length)return;const f=facts(),day=$('asof').value,R=P.map(p=>evaluate(p,f,day));
 if(!P.some(p=>p.id===s.sel))s.sel=P[0].id;const n=P.findIndex(p=>p.id===s.sel),p=P[n],r=R[n],ask=new Set(r.ask||[]);
@@ -80,7 +82,7 @@ $('list').innerHTML=P.map((p,k)=>`<button type="button" class="row" data-p="${p.
 let b='';
 if(r.status==='need-info')b=`${pill(r)}<p>Answer the highlighted question${r.ask.length>1?'s':''}:</p><ol>${r.ask.map(x=>{const q=Q.find(q=>q.f===x)||{en:(K.find(k=>k[0]===x)||[x,x])[1]};return `<li class="unknown"><b>${q.en}</b></li>`}).join('')}</ol>`;
 else if(!r.route)b=`${pill(r)}<p>This guide does not cover your situation here. If you studied in Canada, already hold a Canadian licence, or have a country-specific agreement, use the regulator’s ${src(Object.values(p.sources)[0],'official page')}.</p>`;
-else{const li=x=>`<li class="${x.state}"><b>${x.title}</b>${s.lang==='en'||!H[x.id]?'':help(H[x.id][0],H[x.id][1])}<small>${{'looks-met':'Looks met','to-do':'To do',unknown:'Answer more questions to check this'}[x.state]} · ${src(x.source,'Official source')}</small></li>`;
+else{const li=x=>`<li class="${x.state}"><b>${x.title}</b>${s.lang==='en'||!H[x.id]?'':help(H[x.id][0],H[x.id][1])}<small>${{'looks-met':ticked(p.steps[x.id])?'You marked this done':'Matches what you told us. The regulator decides.','to-do':'To do',unknown:'Answer more questions to check this'}[x.state]} · ${src(x.source,'Official source')}</small></li>`;
 const pre=r.steps.filter(x=>x.beforeApplying),post=r.steps.filter(x=>!x.beforeApplying);
 b=`${pill(r)}<p>${r.routeName}. ${r.status==='closed'?'You cannot apply yet, but you can start the steps marked “before you apply”.':'You still need to meet every step.'} ${src(r.source,'Official source')}</p><ol>${pre.length?'<li class="mark">Before you apply</li>'+pre.map(li).join(''):''}<li class="mark">${pre.length?'Then':'Steps'}</li>${post.map(li).join('')}</ol>`}
 if((p.notes||[]).length)b+=`<b>Good to know</b><ul class="notes">${p.notes.map(x=>`<li>${x}</li>`).join('')}</ul>`;

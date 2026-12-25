@@ -17,7 +17,7 @@
   "routes": [
     {
       "id": "designated",
-      "name": "Designated country (education requirement met)",
+      "name": "Designated country (the College accepts entry-level nursing education from there)",
       "source": "guide",
       "when": {
         "all": [

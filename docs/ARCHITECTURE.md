@@ -43,7 +43,7 @@ Nurse's profile ----------------------------------> rules engine -> personal pla
 
 - **Pathway file:** one per province or state. It holds routes, steps, dates, a source for each rule, the date last checked and the reviewer.
 - **Rules engine:** compares the profile with the file. It returns *open*, *closed until a date*, or *need more information*. It never guesses.
-- **Wording:** steps say "looks met", never "you qualify". Only the regulator decides.
+- **Wording:** the guide says "Applications open" and "You marked this done", or "Matches what you told us" when a step comes from an answer. It never says "you qualify" or "looks met". Only the regulator decides.
 - **AI:** it can translate, explain, and draft rule updates for review. It must not decide eligibility or publish a rule.
 
 A small working version is in this repo: `pathways/ca-ns.json`, `pathways/ca-on.json`, `engine/evaluate.js` and its tests. Both files are drafts (`reviewedBy` is empty) and must not be shown to nurses as guidance yet.
