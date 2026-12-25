@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NextGen Tamil Nurse demo</title>
+<meta name="claude:search" content="A five-question NCLEX practice quiz for Tamil-speaking nurses. Questions are in English; explanations switch between Tamil, Tanglish and English. Pick an answer, check it, and read why each option is right or wrong. Hibiscus red page with a kolam that fills in as you go. Also known as a bilingual nursing quiz or question bank demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0710);--ink:light-dark(#2a0613,#ffeef2);--soft:light-dark(#6d3a4a,#dcaab8);--line:light-dark(#e3c3cc,#5b2636);--red:light-dark(#b00f3c,#8c0a2e);--gold:#ffc21a;--panel:light-dark(#fff3d1,#3a1a12);--good:light-dark(#0b6b3a,#7fe0a8);--bad:light-dark(#b00f3c,#ff9db3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Anek Tamil","Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff}
+.in{max-width:1080px;margin:auto;padding:20px max(16px,4vw)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:8px 0 0;max-width:34ch}
+#kolam{width:clamp(112px,22vw,180px);flex:none}
+#kolam path{fill:none;stroke:#ffffff55;stroke-width:3}
+#kolam .on{stroke:var(--gold);stroke-width:4.5}
+#kolam circle{fill:#fff}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:4px 14px}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.35;font-weight:600;margin:0 0 18px;max-width:34em}
+.opt{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;background:none;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:10px}
+.opt b{flex:none}.opt span{flex:1}.opt em{font-style:normal;font-weight:700;flex:none}
+.opt[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.good{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}.good em{color:var(--good)}
+.opt.bad{border-color:var(--bad)}.bad em{color:var(--bad)}
+.opt:disabled{cursor:default;color:inherit}
+.go{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 24px;font-weight:700}
+.go:disabled{opacity:.45;cursor:default}
+.plain{background:none;border:1.5px solid var(--ink);border-radius:10px;padding:8px 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#why h3{font-size:22px;margin:0 0 6px}
+#why p{margin:0 0 14px;max-width:66ch}
+#why ul{list-style:none;margin:0 0 16px;padding:0}#why li{padding:10px 0;border-top:1px solid var(--line);max-width:66ch}
+.tip{background:var(--panel);padding:14px 16px;border-radius:10px;font-weight:600}
+small,.src{font-size:14px;color:var(--soft)}a{color:inherit}
+footer{border-top:1px solid var(--line)}
+@media(min-width:900px){main.done{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}main .bar{grid-column:1/-1}}
+</style></head><body>
+<header><div class="in"><div><h1>NextGen Tamil Nurse</h1><p>NCLEX questions in English. Explanations in Tamil.</p></div>
+<svg id="kolam" viewBox="0 0 120 120" role="img" aria-label="Kolam progress"></svg></div></header>
+<main class="in" id="app"><div class="bar"><strong id="count"></strong>
+<div class="seg" id="langs" role="group" aria-label="Explanation language"><button data-l="ta" lang="ta">தமிழ்</button><button data-l="tl">Tanglish</button><button data-l="en">English</button></div></div>
+<section id="quiz"></section><section id="why" aria-live="polite"></section></main>
+<footer><div class="in"><small>Demo draft. The questions and Tamil wording still need review by a nurse. Education only: follow your workplace protocol and provider orders. Not affiliated with NCSBN; NCLEX is a registered trademark of NCSBN.</small></div></footer>
+<script>{
+const Q=[
+{id:'hypo',q:'A client with type 1 diabetes is awake, sweaty and shaky. The blood glucose is 3.4 mmol/L (62 mg/dL). Which action should the nurse take first?',
+o:['Recheck the blood glucose in 1 hour','Give a peanut butter sandwich','Give 15 g of fast-acting carbohydrate, such as glucose tablets','Give glucagon by intramuscular injection'],a:2,
+ta:{w:'Client முழிச்சிருக்காங்க, விழுங்க முடியும். அதனால முதல்ல வாய் வழியா 15 g fast-acting carb கொடுங்க. 15 நிமிஷம் கழிச்சு glucose திரும்ப check பண்ணுங்க. இன்னும் low-ஆ இருந்தா மறுபடியும் கொடுங்க.',x:['இப்பவே sugar low. 1 மணி நேரம் காத்திருந்தா நிலைமை மோசமாகலாம்.','Peanut butter-ல இருக்கிற fat, sugar ஏறுறதை மெதுவாக்கும். இப்போ வேகமா ஏறணும்.','','Glucagon, வாய் வழியா பாதுகாப்பா சாப்பிட முடியாதவங்களுக்கு. இவங்க முழிச்சிருக்காங்க.'],t:'கேள்வியில முக்கியமான வார்த்தை “awake”. முழிச்சிருந்து விழுங்க முடிஞ்சா, வாய் வழியா sugar.'},
+tl:{w:'Client muzhichirukkaanga, vizhunga mudiyum. Adhanaala mudhalla vaai vazhiya 15 g fast-acting carb kodunga. 15 nimisham kazhichu glucose thirumba check pannunga. Innum low-a irundha marubadiyum kodunga.',x:['Ippave sugar low. 1 mani neram kaathirundha nilamai mosamaagalaam.','Peanut butter-la irukkira fat, sugar yeruradha medhuvaakkum. Ippo vegama yeranum.','','Glucagon, vaai vazhiya safe-a saapida mudiyaadhavangalukku. Ivanga muzhichirukkaanga.'],t:'Kelvi-la mukkiyamaana word “awake”. Muzhichirundhu vizhunga mudinja, vaai vazhiya sugar.'},
+en:{w:'The client is awake and can swallow, so give 15 g of fast-acting carbohydrate by mouth first. Recheck the glucose in 15 minutes and repeat if it is still low.',x:['The glucose is low now. Waiting an hour lets it get worse.','The fat in peanut butter slows absorption. The client needs sugar that works fast.','','Glucagon is for someone who cannot safely take sugar by mouth. This client is awake.'],t:'The key word is “awake”. Awake and able to swallow means sugar by mouth.'},
+s:[['Diabetes Canada: low blood sugar','https://diabetes.ca/DiabetesCanadaWebsite/media/Managing-My-Diabetes/Tools%20and%20Resources/hypoglycemia-low-blood-sugar-in-adults.pdf'],['CDC: treating low blood sugar','https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html']]},
+{id:'warf',q:'A client taking warfarin reports pink urine and new bruises. The next dose is due in 30 minutes. What should the nurse do first?',
+o:['Give the dose and document the bruises','Teach the client to stop eating leafy greens','Give vitamin K without waiting for an order','Hold the dose and assess for other signs of bleeding'],a:3,
+ta:{w:'Pink urine, புது bruises: ரெண்டுமே bleeding அறிகுறியா இருக்கலாம். Dose-ஐ hold பண்ணிட்டு, vitals பாருங்க, வேற எங்க bleeding இருக்குன்னு assess பண்ணுங்க. உடனே provider-க்கு சொல்லுங்க. INR order வரலாம்.',x:['Bleeding இருக்கும்போது warfarin கொடுத்தா ஆபத்து அதிகமாகும்.','Leafy greens-ஐ நிறுத்தினா INR இன்னும் ஏறலாம். தினமும் ஒரே அளவு சாப்பிடுறதுதான் முக்கியம்.','Vitamin K warfarin-ஐ reverse பண்ணும், ஆனா order வேணும்.',''],t:'Warfarin + bleeding அறிகுறி = hold, assess, notify.'},
+tl:{w:'Pink urine, pudhu bruises: rendume bleeding ariguri-ya irukkalaam. Dose-a hold pannittu, vitals paarunga, vera enga bleeding irukku-nu assess pannunga. Udane provider-kku sollunga. INR order varalaam.',x:['Bleeding irukkumbodhu warfarin kodutha aabathu adhigamaagum.','Leafy greens-a niruthina INR innum yeralaam. Dhinamum ore alavu saapidradhu dhaan mukkiyam.','Vitamin K warfarin-a reverse pannum, aana order venum.',''],t:'Warfarin + bleeding ariguri = hold, assess, notify.'},
+en:{w:'Pink urine and new bruises can both mean bleeding. Hold the dose, check vital signs and look for other bleeding. Then notify the provider right away and expect an INR order.',x:['Giving warfarin to a client who may be bleeding raises the risk.','Stopping leafy greens can push the INR higher. Keeping vitamin K intake steady is what matters.','Vitamin K reverses warfarin, but it needs an order.',''],t:'Warfarin plus signs of bleeding: hold, assess, notify.'},
+s:[['Memorial Sloan Kettering: warfarin','https://www.mskcc.org/cancer-care/patient-education/medications/adult/warfarin'],['NHS: side effects of warfarin','https://www.nhs.uk/medicines/warfarin/side-effects-of-warfarin']]},
+{id:'hyperk',q:'A client with kidney failure has a potassium of 6.8 mmol/L (6.8 mEq/L). The ECG shows tall peaked T waves and a wide QRS. All of these are prescribed. Which should the nurse give first?',
+o:['IV calcium gluconate','IV regular insulin with dextrose','Oral sodium polystyrene sulfonate','IV furosemide'],a:0,
+ta:{w:'ECG மாறியிருக்கு, அதனால இதயத்துக்கு இப்பவே ஆபத்து. Calcium gluconate heart membrane-ஐ சில நிமிஷத்துல stabilize பண்ணும். ஆனா அது potassium-ஐ குறைக்காது. அதனால அடுத்த treatment உடனே தொடரணும்.',x:['','Insulin potassium-ஐ cell உள்ள தள்ளும். தேவைதான், ஆனா முதல்ல heart-ஐ protect பண்ணணும்.','இது potassium-ஐ உடம்புல இருந்து வெளியேத்தும், ஆனா ரொம்ப மெதுவா.','Furosemide urine வழியா potassium-ஐ வெளியேத்தும். Kidney failure-ல சரியா வேலை செய்யாம போகலாம்.'],t:'வரிசை: heart-ஐ protect பண்ணு, cell உள்ள தள்ளு, உடம்புல இருந்து வெளியேத்து.'},
+tl:{w:'ECG maariyirukku, adhanaala heart-ku ippave aabathu. Calcium gluconate heart membrane-a sila nimishathula stabilize pannum. Aana adhu potassium-a kuraikkaadhu. Adhanaala adutha treatment udane thodaranum.',x:['','Insulin potassium-a cell ulla thallum. Thevai dhaan, aana mudhalla heart-a protect pannanum.','Idhu potassium-a udambula irundhu veliyethum, aana romba medhuva.','Furosemide urine vazhiya potassium-a veliyethum. Kidney failure-la sariya velai seiyaama pogalaam.'],t:'Varisai: heart-a protect pannu, cell ulla thallu, udambula irundhu veliyethu.'},
+en:{w:'The ECG has changed, so the heart is at risk now. Calcium gluconate stabilizes the heart membrane within minutes. It does not lower potassium, so the next treatments must follow quickly.',x:['','Insulin moves potassium into the cells. It is needed, but protecting the heart comes first.','This removes potassium from the body, but slowly.','Furosemide removes potassium through urine. It may not work well in kidney failure.'],t:'The order: protect the heart, shift potassium into cells, remove it from the body.'},
+s:[['Merck Manual: hyperkalemia','https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/hyperkalemia'],['StatPearls: hyperkalemia','https://www.ncbi.nlm.nih.gov/books/NBK470284/']]},
+{id:'dig',q:'A client taking digoxin reports nausea, poor appetite and halos around lights. The morning dose is due. What should the nurse do first?',
+o:['Give the digoxin with food','Hold the digoxin and count the apical pulse for 1 full minute','Give an extra potassium tablet from the client’s own supply','Give the digoxin after the nausea settles'],a:1,
+ta:{w:'Nausea, பசி இல்லாமை, halos: digoxin toxicity-யா இருக்கலாம். Dose-ஐ hold பண்ணுங்க, apical pulse-ஐ முழுசா 1 நிமிஷம் எண்ணுங்க. பிறகு provider-க்கு சொல்லுங்க. Digoxin level, potassium, ECG order வரலாம்.',x:['சாப்பாட்டோட கொடுத்தாலும் toxicity போகாது. இன்னொரு dose நிலைமையை மோசமாக்கலாம்.','','Low potassium toxicity ஆபத்தை கூட்டும். ஆனா lab result, order இல்லாம potassium கொடுக்கக்கூடாது.','Nausea-தான் எச்சரிக்கை. அது குறைஞ்சாலும் digoxin கொடுக்கிறது safe இல்ல.'],t:'Digoxin + nausea + halos = toxicity-னு சந்தேகப்படுங்க. முதல்ல hold.'},
+tl:{w:'Nausea, pasi illaamai, halos: digoxin toxicity-ya irukkalaam. Dose-a hold pannunga, apical pulse-a muzhusa 1 nimisham ennunga. Piragu provider-kku sollunga. Digoxin level, potassium, ECG order varalaam.',x:['Saapaattoda koduthaalum toxicity pogaadhu. Innoru dose nilamaiya mosamaakkalaam.','','Low potassium toxicity aabathha koottum. Aana lab result, order illaama potassium kodukka koodaadhu.','Nausea dhaan echcharikkai. Adhu koranjaalum digoxin kodukkiradhu safe illa.'],t:'Digoxin + nausea + halos = toxicity-nu sandhegappadunga. Mudhalla hold.'},
+en:{w:'Nausea, poor appetite and halos can mean digoxin toxicity. Hold the dose and count the apical pulse for a full minute. Then notify the provider; expect orders for a digoxin level, potassium and an ECG.',x:['Food does not fix toxicity. Another dose could make it worse.','','Low potassium raises the risk of toxicity, but never give potassium without a lab result and an order.','The nausea is the warning. Digoxin is still not safe to give when it settles.'],t:'Digoxin plus nausea plus halos: suspect toxicity. Hold first.'},
+s:[['BC open textbook: cardiac glycosides','https://opentextbc.ca/nursingpharmacology/chapter/6-7-cardiac-glycosides/'],['StatPearls: digoxin toxicity','https://www.ncbi.nlm.nih.gov/books/NBK459165/']]},
+{id:'abg',q:'A client is drowsy after surgery and receiving IV morphine. The respiratory rate is 8/min. Arterial blood gas: pH 7.28, PaCO₂ 56 mmHg, HCO₃ 25 mmol/L. Which imbalance does the nurse identify?',
+o:['Respiratory alkalosis','Metabolic acidosis','Metabolic alkalosis','Respiratory acidosis'],a:3,
+ta:{w:'pH 7.28: normal-ஐ (7.35–7.45) விட குறைவு, அதனால acidosis. PaCO₂ 56: normal-ஐ (35–45) விட அதிகம். HCO₃ 25 normal. Morphine மூச்சை மெதுவாக்குது, CO₂ உள்ளேயே தங்குது. அதனால respiratory acidosis.',x:['Alkalosis-னா pH 7.45-க்கு மேல இருக்கணும்.','Metabolic acidosis-னா HCO₃ 22-க்கு கீழ இருக்கணும். இங்க normal.','pH-உம் HCO₃-உம் அதிகமா இருக்கணும். ரெண்டும் இல்ல.',''],t:'ROME: Respiratory Opposite, Metabolic Equal. இங்க pH கீழ, CO₂ மேல: opposite, அதனால respiratory.'},
+tl:{w:'pH 7.28: normal-a (7.35–7.45) vida koraivu, adhanaala acidosis. PaCO₂ 56: normal-a (35–45) vida adhigam. HCO₃ 25 normal. Morphine moochcha medhuvaakkudhu, CO₂ ullaye thangudhu. Adhanaala respiratory acidosis.',x:['Alkalosis-na pH 7.45-kku mela irukkanum.','Metabolic acidosis-na HCO₃ 22-kku keezha irukkanum. Inga normal.','pH-um HCO₃-um adhigama irukkanum. Rendum illa.',''],t:'ROME: Respiratory Opposite, Metabolic Equal. Inga pH keezha, CO₂ mela: opposite, adhanaala respiratory.'},
+en:{w:'The pH of 7.28 is below 7.35–7.45, so this is acidosis. The PaCO₂ of 56 is above 35–45 and the HCO₃ is normal. Morphine is slowing the breathing, so CO₂ builds up: respiratory acidosis.',x:['Alkalosis needs a pH above 7.45.','Metabolic acidosis needs an HCO₃ below 22. Here it is normal.','This needs a high pH and a high HCO₃. Neither is present.',''],t:'ROME: Respiratory Opposite, Metabolic Equal. Here pH is down and CO₂ is up: opposite, so respiratory.'},
+s:[['StatPearls: arterial blood gas','https://www.ncbi.nlm.nih.gov/books/NBK536919/']]}];
+const U={ta:{r:'சரியான பதில்!',n:'சரியான பதில்:',k:'ஞாபகம் வெச்சுக்கோங்க: ',y:'உங்க பதில்'},tl:{r:'Sariyaana badhil!',n:'Sariyaana badhil:',k:'Nyaabagam vechukkonga: ',y:'Unga badhil'},en:{r:'Correct!',n:'Correct answer:',k:'Remember: ',y:'Your answer'}};
+const KEY='ngtn-demo-1',$=i=>document.getElementById(i),L='ABCD';
+let s={i:0,lang:'ta',pick:{},done:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&U[o.lang]&&o.i>=0&&o.i<=Q.length)s={...s,...o}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const score=()=>Q.filter(q=>s.done[q.id]&&s.pick[q.id]===q.a).length;
+function kolam(){let h='';for(let k=0;k<5;k++)h+=`<path class="${s.done[Q[k].id]?'on':''}" transform="rotate(${k*72} 60 60)" d="M60 60C34 44 42 8 60 8S86 44 60 60"/>`;
+for(let k=0;k<5;k++)h+=`<circle cx="60" cy="27" r="3.5" transform="rotate(${k*72} 60 60)"/>`;
+$('kolam').innerHTML=h+'<circle cx="60" cy="60" r="4"/>';$('kolam').setAttribute('aria-label',Object.keys(s.done).length+' of 5 questions answered')}
+function draw(){save();kolam();
+document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===s.lang));
+const lg=s.lang==='tl'?'ta-Latn':s.lang,app=$('app');
+if(s.i===Q.length){app.className='in';$('count').textContent='Finished';$('why').innerHTML='';
+$('quiz').innerHTML=`<h2>You got ${score()} of ${Q.length} right</h2>`+Q.map((q,k)=>{const c=s.done[q.id]?(s.pick[q.id]===q.a?'good':'bad'):'';return `<button class="opt ${c}" data-go="${k}"><b>${k+1}</b><span>${q.q}</span><em>${c==='good'?'Right':c?'Review':'Not answered'}</em></button>`}).join('')+'<div class="row"><button class="go" id="again">Start again</button></div>';return}
+const q=Q[s.i],p=s.pick[q.id],d=s.done[q.id],e=q[s.lang],u=U[s.lang];
+app.className='in'+(d?' done':'');$('count').textContent=`Question ${s.i+1} of ${Q.length}`;
+$('quiz').innerHTML=`<h2 id="stem">${q.q}</h2><div role="radiogroup" aria-labelledby="stem">`+q.o.map((t,k)=>`<button class="opt ${d?(k===q.a?'good':k===p?'bad':''):''}" role="radio" aria-checked="${k===p}" data-k="${k}" ${d?'disabled':''}><b>${L[k]}</b><span>${t}</span>${d&&k===q.a?'<em>✓</em>':d&&k===p?'<em>✗</em>':''}</button>`).join('')+`</div><div class="row">${s.i?'<button class="plain" id="prev">Back</button>':''}${d?`<button class="go" id="next">${s.i===Q.length-1?'See results':'Next question'}</button>`:`<button class="go" id="check" ${p==null?'disabled':''}>Check answer</button>`}</div>`;
+$('why').innerHTML=d?`<div lang="${lg}"><h3>${p===q.a?u.r:u.n+' '+L[q.a]}</h3><p>${e.w}</p><ul>${e.x.map((t,k)=>t?`<li><b>${L[k]}.</b> ${t}${k===p?` <small>(${u.y})</small>`:''}</li>`:'').join('')}</ul><p class="tip">${u.k}${e.t}</p></div><p class="src">Sources: ${q.s.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}</p>`:''}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const q=Q[s.i];let f;
+if(b.dataset.l)s.lang=b.dataset.l;
+else if(b.dataset.k){s.pick[q.id]=+b.dataset.k;f=`[data-k="${b.dataset.k}"]`}
+else if(b.dataset.go)s.i=+b.dataset.go;
+else if(b.id==='check'){s.done[q.id]=1;f='#next'}
+else if(b.id==='next')s.i++;else if(b.id==='prev')s.i--;
+else if(b.id==='again')s={i:0,lang:s.lang,pick:{},done:{}};
+draw();if(f)document.querySelector(f)?.focus({preventScroll:true});
+if(b.id==='check'&&innerWidth<900)$('why').scrollIntoView({block:'start'});
+if(b.dataset.go||['next','prev','again'].includes(b.id))scrollTo(0,0)});
+draw();
+}</script></body></html>
