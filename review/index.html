@@ -62,7 +62,7 @@ function side(){
   $('prog').textContent=`You have reviewed ${m.length} of ${Q.length}. ${Q.filter(q=>state(q)==='ready').length} ready to approve.`+(mid?` Your middle review time is ${mid<90?mid+' seconds':(mid/60).toFixed(1)+' minutes'}.`:'');
   $('bar').firstChild.style.width=100*m.length/(Q.length||1)+'%';
 }
-const aiBox=q=>{const a=aiOf(q);if(!a)return'';return`<h3>AI second check</h3><p><b>${({pass:'No problems found.',change:'Needs a change.',unsure:'Not settled. You decide.'})[a.verdict]}</b> ${esc(a.summary)}</p>${(a.findings||[]).map(f=>`<p class="warn"><b>${esc(f.where)}:</b> ${esc(f.problem)}${f.fix?`<br><b>Suggested fix:</b> ${esc(f.fix)}`:''}</p><br>`).join('')}<p class="meta">This is an AI check, not a nurse’s review. It can miss things.</p>`};
+const aiBox=q=>{const a=aiOf(q);if(!a)return'';if(!mine(q)&&a.verdict==='pass')return'<h3>AI second check</h3><p>Done. You see the result after you save your review, so it does not influence you.</p>';return`<h3>AI second check</h3><p><b>${({pass:'No problems found.',change:'Needs a change.',unsure:'Not settled. You decide.'})[a.verdict]}</b> ${esc(a.summary)}</p>${(a.findings||[]).map(f=>`<p class="warn"><b>${esc(f.where)}:</b> ${esc(f.problem)}${f.fix?`<br><b>Suggested fix:</b> ${esc(f.fix)}`:''}</p><br>`).join('')}<p class="meta">This is an AI check, not a nurse’s review. It can miss things.</p>`};
 const radio=(n,leg,o,v)=>`<fieldset><legend>${leg}</legend>${o.map(([k,t])=>`<label class="ch"><input type="radio" name="${n}" id="${n}-${k}" value="${k}" ${v===k?'checked':''}>${t}</label>`).join('')}</fieldset>`;
 function draw(focus){
   const q=Q.find(x=>x.id===cur);if(!q){$('q').innerHTML='<h2>Choose a question from the list.</h2>';return}
@@ -102,7 +102,7 @@ $('q').onsubmit=async e=>{e.preventDefault();if(saving)return;time();const id=cu
   saving=true;$('save').disabled=true;say('Saving…');
   const rec={version:q.version,pick:d.pick,clinical:d.clinical,tanglish:d.tanglish,original:d.original,note:d.note.trim(),secs:Math.round(d.secs),at:new Date().toISOString()};
   try{const ref=db.doc('reviews/'+me);await(R[me]?ref.update({items:{[id]:rec}}):ref.set({items:{[id]:rec}}));
-    R={...R,[me]:{items:{...(R[me]?.items||{}),[id]:rec}}};saving=false;side();if(cur===id){$('save').disabled=false;$('save').textContent='Update my review';say('Saved.')}
+    R={...R,[me]:{items:{...(R[me]?.items||{}),[id]:rec}}};saving=false;side();if(cur===id){$('save').disabled=false;$('save').textContent='Update my review';if(aiOf(q))draw();say('Saved.')}
   }catch(x){saving=false;if(cur===id&&$('save'))$('save').disabled=false;say(x?.code==='invalid_argument'?'You can read these questions but not save. Ask the owner for Contributor access.':'That did not save. Try again.')}};
 const note=t=>{$('note').hidden=!t;$('note').textContent=t||''};
 async function start(old){
